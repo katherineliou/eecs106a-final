@@ -18,17 +18,12 @@ class ItemTrackerSubscriber(Node):
         self.trash_position_pub = self.create_publisher(PointStamped, '/trash_position', 1)
         
         # TODO: Please check the color....
-        lower = [5, 70, 70]
-        upper = [30, 255, 255]
-        
-        # self.camera_info_sub = self.create_subscription(CameraInfo, '/camera_info', self.camera_info_callback, 1)
-        self.camera_intrinsics = None
+        self.lower = [5, 70, 70]
+        self.upper = [30, 255, 255]
 
         self.get_logger().info('Image Subscriber Node initialized')
 
     def image_callback(self, msg):
-        if self.camera_intrinsics is None:
-            return
         # convert image to rgb8
         # options for desired_enconding are: passthrough (used for depth); rgb8, bgr8, mono8, rgba8
         cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
@@ -48,23 +43,7 @@ class ItemTrackerSubscriber(Node):
             ball.point.y = y
             ball.point.z = 0.0
             self.pub.publish(ball)
-
-        
-
-    def camera_info_callback(self, msg):
-        # -------------------------------------------
-        # TODO: Extract camera intrinsic parameters! 
-        # -------------------------------------------
-        K = np.array(msg.k).reshape(3,3)
-        self.camera_intrinsics = {
-            "fx": K[0, 0],
-            "fy": K[1, 1],
-            "cx": K[0, 2],
-            "cy": K[1, 2],
-            "K": K,
-        }
-        self.get_logger().info("Recieved Camera Info")
-        
+    
 
 def main(args=None):
     rclpy.init(args=args)
