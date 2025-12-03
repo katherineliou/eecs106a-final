@@ -1,0 +1,36 @@
+[1.643s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/find_ball': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/find_ball build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/install.log --single-version-externally-managed install_data
+[1.873s] running egg_info
+[1.874s] creating ../../build/find_ball/find_ball.egg-info
+[1.875s] writing ../../build/find_ball/find_ball.egg-info/PKG-INFO
+[1.880s] writing dependency_links to ../../build/find_ball/find_ball.egg-info/dependency_links.txt
+[1.882s] writing entry points to ../../build/find_ball/find_ball.egg-info/entry_points.txt
+[1.886s] writing requirements to ../../build/find_ball/find_ball.egg-info/requires.txt
+[1.887s] writing top-level names to ../../build/find_ball/find_ball.egg-info/top_level.txt
+[1.890s] writing manifest file '../../build/find_ball/find_ball.egg-info/SOURCES.txt'
+[1.898s] reading manifest file '../../build/find_ball/find_ball.egg-info/SOURCES.txt'
+[1.901s] writing manifest file '../../build/find_ball/find_ball.egg-info/SOURCES.txt'
+[1.902s] running build
+[1.903s] running build_py
+[1.903s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build
+[1.904s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build/lib
+[1.905s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build/lib/find_ball
+[1.906s] copying find_ball/__init__.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build/lib/find_ball
+[1.910s] copying find_ball/find_ball.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build/lib/find_ball
+[1.913s] running install
+[1.914s] running install_lib
+[1.918s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages/find_ball
+[1.919s] copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build/lib/find_ball/__init__.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages/find_ball
+[1.923s] copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build/lib/find_ball/find_ball.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages/find_ball
+[1.931s] byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages/find_ball/__init__.py to __init__.cpython-310.pyc
+[1.937s] byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages/find_ball/find_ball.py to find_ball.cpython-310.pyc
+[1.946s] running install_data
+[1.947s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/share/ament_index
+[1.947s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/share/ament_index/resource_index
+[1.948s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/share/ament_index/resource_index/packages
+[1.950s] copying resource/find_ball -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/share/ament_index/resource_index/packages
+[1.955s] copying package.xml -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/share/find_ball
+[1.960s] running install_egg_info
+[1.965s] Copying ../../build/find_ball/find_ball.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages/find_ball-0.0.0-py3.10.egg-info
+[1.995s] running install_scripts
+[2.014s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/install.log'
+[2.104s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/find_ball' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/find_ball/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/find_ball build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/find_ball/install.log --single-version-externally-managed install_data

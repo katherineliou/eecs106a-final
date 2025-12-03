@@ -1,0 +1,6 @@
+source;share/find_ball/hook/pythonpath.ps1
+source;share/find_ball/hook/pythonpath.dsv
+source;share/find_ball/hook/pythonpath.sh
+source;share/find_ball/hook/ament_prefix_path.ps1
+source;share/find_ball/hook/ament_prefix_path.dsv
+source;share/find_ball/hook/ament_prefix_path.sh

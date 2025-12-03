@@ -14,17 +14,19 @@ class ItemTrackerSubscriber(Node):
         super().__init__('item_tracker_subscriber')
 
         self.bridge = CvBridge()
-        self.image_sub = self.create_subscription(Image, '/image_raw', self.image_callback, 1)
+        self.image_sub = self.create_subscription(Image, '/camera1/image_raw', self.image_callback, 1)
         self.trash_position_pub = self.create_publisher(PointStamped, '/trash_position', 1)
         
         # TODO: Please check the color....
-        self.lower = np.array([5, 70, 70])
-        self.upper = np.array([30, 100, 100])
+        self.lower = np.array([25, 60, 45])
+        self.upper = np.array([35, 95, 70])
 
         self.get_logger().info('Image Subscriber Node initialized')
+        # self.image_callback
+
+        #self.create_timer(0.01, self.image_callback)
 
     def image_callback(self, msg):
-        self.get_logger().info("ERM PLEASE?")
         # convert image to rgb8
         # options for desired_enconding are: passthrough (used for depth); rgb8, bgr8, mono8, rgba8
         cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
@@ -33,14 +35,13 @@ class ItemTrackerSubscriber(Node):
         mask = cv2.inRange(hsv_image, self.lower, self.upper)
         
         y_index, x_index = np.nonzero(mask)
-        self.get_logger().info("Does this run?")
         if len(x_index) > 0:
             x = x_index.mean()
             y = y_index.mean()
 
             ball = PointStamped()
             ball.header.stamp = self.get_clock().now().to_msg()
-            ball.header.frame_id = "camera1"
+            ball.header.frame_id = msg.header.frame_id # SUSPICIOUS
             ball.point.x = x
             ball.point.y = y
             ball.point.z = 0.0
