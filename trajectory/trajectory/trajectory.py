@@ -1,79 +1,100 @@
+import rclpy
 import numpy as np
+from rclpy.node import Node
 from geometry_msgs.msg import PointStamped
+from visualization_msgs.msg import Marker, MarkerArray
+from std_msgs.msg import ColorRGBA
+from cv_bridge import CvBridge
+from sensor_msgs.msg import Image
 
 class TrajectorySubscriber(Node):
     def __init__(self):
+        super().__init__('trajectory_subscriber')
+
+        self.bridge = CvBridge()
+        self.image_sub = self.create_subscription(Image, '/camera1/image_raw', self.image_callback, 1)
+        self.trajectory_pub = self.create_publisher(MarkerArray, '/trajectory_marker_array', 1)
+        
         self.positions = []  # To store positions (X, Y, Z)
         self.timestamps = []  # To store timestamps of when the positions were recorded
+        self.marker_array = MarkerArray()  # To hold the markers
+        
+        self.get_logger().info('Trajectory Subscriber Node initialized')
 
     def add_position(self, position, timestamp):
         """Adds a new position and its timestamp to the trajectory."""
         self.positions.append(position)
         self.timestamps.append(timestamp)
 
-    def calculate_velocity(self):
-        """Calculates the velocity based on the change in position over time."""
-        if len(self.positions) < 2:
-            return None  # Not enough data to calculate velocity
+    def update_markers(self):
+        """Creates or updates markers in the MarkerArray to represent the trajectory."""
+        self.marker_array.markers.clear()  # Clear previous markers
         
-        velocities = []
-        for i in range(1, len(self.positions)):
-            # Get the change in position (Delta X, Delta Y, Delta Z)
-            delta_position = np.array(self.positions[i]) - np.array(self.positions[i - 1])
-            # Get the change in time (Delta t)
-            delta_time = self.timestamps[i] - self.timestamps[i - 1]
+        for i, pos in enumerate(self.positions):
+            marker = Marker()
+            marker.header.frame_id = "world"  # Reference frame for RViz
+            marker.header.stamp = self.get_clock().now().to_msg()
+            marker.id = i  # Unique ID for each marker
+            marker.type = Marker.SPHERE
+            marker.action = Marker.ADD
+            marker.pose.position.x = pos[0]
+            marker.pose.position.y = pos[1]
+            marker.pose.position.z = pos[2]
+            marker.scale.x = 0.04  # Size of the sphere
+            marker.scale.y = 0.04
+            marker.scale.z = 0.04
+            marker.color = ColorRGBA(1.0, 0.0, 0.0, 1.0)  # Red color for trajectory points
+            self.marker_array.markers.append(marker)
+
+        # Publish the MarkerArray to RViz
+        self.trajectory_pub.publish(self.marker_array)
+
+    def image_callback(self, msg):
+        """Callback function to process image frames."""
+        cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
+        hsv_image = cv2.cvtColor(cv_image, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv_image, np.array([15, 210, 106]), np.array([35, 255, 255]))
+        
+        y_index, x_index = np.nonzero(mask)
+        if len(x_index) > 10:
+            x = x_index.mean()
+            y = y_index.mean()
+
+            # Convert 2D coordinates to 3D world coordinates
+            ball_image_diameter = min((max(x_index) - min(x_index), max(y_index) - min(y_index)))
+            (X, Y, Z) = self.TwoD_to_ThreeD(x, y, ball_image_diameter)
+
+            # Get the current timestamp
+            timestamp = self.get_clock().now().to_msg().sec
             
-            if delta_time > 0:
-                velocity = delta_position / delta_time
-                velocities.append(velocity)
-        
-        # Return the average velocity (if applicable)
-        if velocities:
-            return np.mean(velocities, axis=0)
-        return None
+            # Add the new position to the trajectory
+            self.add_position((X, Y, Z), timestamp)
 
-    def calculate_acceleration(self):
-        """Calculates the acceleration based on the change in velocity over time."""
-        if len(self.positions) < 3:
-            return None  # Not enough data to calculate acceleration
-        
-        velocities = []
-        accelerations = []
-        for i in range(1, len(self.positions)):
-            # Calculate velocity between two points
-            delta_position = np.array(self.positions[i]) - np.array(self.positions[i - 1])
-            delta_time = self.timestamps[i] - self.timestamps[i - 1]
-            if delta_time > 0:
-                velocity = delta_position / delta_time
-                velocities.append(velocity)
-        
-        # Calculate acceleration from velocity changes
-        for i in range(1, len(velocities)):
-            delta_velocity = velocities[i] - velocities[i - 1]
-            delta_time = self.timestamps[i + 1] - self.timestamps[i]
-            if delta_time > 0:
-                acceleration = delta_velocity / delta_time
-                accelerations.append(acceleration)
+            # Update and publish the markers
+            self.update_markers()
 
-        if accelerations:
-            return np.mean(accelerations, axis=0)
-        return None
+    def TwoD_to_ThreeD(self, center_x, center_y, pixel_diameter):
+        """Convert 2D pixel coordinates to 3D world coordinates."""
+        real_diameter = 0.04
+        focal_x = 1185
+        focal_y = 1185
+        cx = 1920 / 2
+        cy = 1080 / 2
+        K = np.array([[focal_x, 0, cx], [0, focal_y, cy], [0, 0, 1]])
 
-    def predict_future_position(self, future_time):
-        """Predicts the future position of the object based on current velocity and acceleration."""
-        velocity = self.calculate_velocity()
-        acceleration = self.calculate_acceleration()
-        
-        if velocity is None or acceleration is None:
-            return None  # Can't predict without velocity or acceleration
-        
-        # Get the last recorded position and timestamp
-        last_position = np.array(self.positions[-1])
-        last_timestamp = self.timestamps[-1]
-        
-        # Calculate the time difference from the last timestamp to the future time
-        delta_time = future_time - last_timestamp
-        
-        # Predict the future position using the equations of motion
-        predicted_position = last_position + velocity * delta_time + 0.5 * acceleration * delta_time ** 2
-        return predicted_position
+        u, v = center_x, center_y
+        z = focal_x * real_diameter / pixel_diameter
+
+        X = z * (u - cx)/focal_x
+        Y = z * (v - cy)/focal_y
+        Z = z
+        return (X, Y, Z)
+
+def main(args=None):
+    rclpy.init(args=args)
+    trajectory_subscriber = TrajectorySubscriber()
+    rclpy.spin(trajectory_subscriber)
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
