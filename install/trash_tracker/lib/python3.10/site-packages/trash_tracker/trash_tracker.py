@@ -18,8 +18,8 @@ class ItemTrackerSubscriber(Node):
         self.trash_position_pub = self.create_publisher(PointStamped, '/trash_position', 1)
         
         # TODO: Please check the color....
-        self.lower = np.array([25, 60, 45])
-        self.upper = np.array([35, 95, 70])
+        self.lower = np.array([15, 210, 106])
+        self.upper = np.array([35, 255, 255])
 
         self.get_logger().info('Image Subscriber Node initialized')
         # self.image_callback
@@ -35,7 +35,7 @@ class ItemTrackerSubscriber(Node):
         mask = cv2.inRange(hsv_image, self.lower, self.upper)
         
         y_index, x_index = np.nonzero(mask)
-        if len(x_index) > 0:
+        if len(x_index) > 10:
             x = x_index.mean()
             y = y_index.mean()
 
@@ -47,8 +47,30 @@ class ItemTrackerSubscriber(Node):
             ball.point.z = 0.0
             self.trash_position_pub.publish(ball)
             self.get_logger().info(f"Published trash position at pixel({x:.1f}, {y:.1f}) in frame {ball.header.frame_id}")
-    
 
+            ball_image_diameter = min((max(x_index) - min(x_index), max(y_index) - min(y_index)))
+            self.get_logger().info(f"Here is the diameter: {ball_image_diameter}")
+            (X, Y, Z) = self.TwoD_to_ThreeD(x, y, ball_image_diameter)
+            self.get_logger().info(f"Published trash position at pixel({X:.1f}, {Y:.1f}, {Z:.1f}) in world frame")
+
+    def TwoD_to_ThreeD(self, center_x, center_y, pixel_diameter):
+        real_diameter = 0.04
+
+        focal_x = 1185
+        focal_y = 1185
+        cx = 1920 / 2
+        cy = 1080 / 2
+        K = np.array([[focal_x, 0, cx], [0, focal_y, cy], [0, 0, 1]])
+
+        u, v = center_x, center_y
+        z = focal_x * real_diameter / pixel_diameter
+
+        X = z * (u - cx)/focal_x
+        Y = z * (v - cy)/focal_y
+        Z = z
+        self.get_logger().info(f"Depth: {Z}")
+        return (X, Y, Z)
+    
 def main(args=None):
     rclpy.init(args=args)
     image_subscriber = ItemTrackerSubscriber()
