@@ -85,9 +85,9 @@ class TrajectorySubscriber(Node):
         self.positions.append((smoothed_X, smoothed_Y, smoothed_Z))
         self.timestamps.append(msg.header.stamp)
 
-        self.kf_x.predict(10)
-        self.kf_y.predict(10)
-        self.kf_z.predict(10)
+        self.kf_x.predict(delta_time)
+        self.kf_y.predict(delta_time)
+        self.kf_z.predict(delta_time)
 
         predicted_X = self.kf_x.state[0]
         predicted_Y = self.kf_y.state[0]

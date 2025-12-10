@@ -8,7 +8,6 @@ import numpy as np
 import transforms3d.euler as euler
 from geometry_msgs.msg import TransformStamped, PoseStamped, Twist, PointStamped
 from tf2_geometry_msgs.tf2_geometry_msgs import do_transform_pose
-from trajectory.trajectory import trajectory  # Your existing Bezier planner
 import time
 
 class TurtleBotController(Node):
@@ -26,7 +25,7 @@ class TurtleBotController(Node):
         self.Ki = np.diag([-0.1, 0.1])
 
         # Subscriber
-        self.create_subscription(PointStamped, '/goal_point', self.planning_callback, 10)
+        self.create_subscription(PointStamped, '/trash_position', self.planning_callback, 10)
 
         self.get_logger().info('TurtleBot controller node initialized.')
 
@@ -34,14 +33,17 @@ class TurtleBotController(Node):
     # Main waypoint controller
     # ------------------------------------------------------------------
     def controller(self, waypoint):
+        print("at all")
         x_err = 0
         yaw_err = 0
         while rclpy.ok():
+            print("where")
             rclpy.spin_once(self, timeout_sec=0.1)
             # TODO: Transform the waypoint from the odom/world frame into the robot's base_link frame 
             # before computing errors — you'll need this so x_err and yaw_err are in the robot's coordinate system.
+            print('0')
             trans = self.tf_buffer.lookup_transform('odom', 'base_link', rclpy.time.Time())
-            
+            print('1')
             x1 = trans.transform.translation.x
             y1 = trans.transform.translation.y
             q = trans.transform.rotation
@@ -50,7 +52,7 @@ class TurtleBotController(Node):
             roll, pitch, yaw = euler.quat2euler([q.w, q.x, q.y, q.z])
 
             print("Waypoint", waypoint)
-            targ_x, targ_y,_ = waypoint
+            targ_x, targ_y = waypoint
             transformation = np.array([[np.cos(yaw), -np.sin(yaw), -x1],
                                 [np.sin(yaw), np.cos(yaw), -y1],
                                 [0, 0, 1]])
@@ -82,10 +84,31 @@ class TurtleBotController(Node):
     # Callback when goal point is published
     # ------------------------------------------------------------------
     def planning_callback(self, msg: PointStamped):
-        trajectory = plan_curved_trajectory((msg.point.x, msg.point.y))
+        print("waypoint loop")
+        trajectory = self.plan_curved_trajectory((msg.point.x, msg.point.y))
 
         for waypoint in trajectory:
+            self.get_logger().info(f"Waypoint: X: {waypoint[0]}, Y: {waypoint[1]}")
             self.controller(waypoint)
+    
+    def plan_curved_trajectory(self, goal):
+        print("plan")
+        curr_pos = self.get_current_position()
+        waypoints = []
+        num_waypoints = 5
+        for i in range(num_waypoints):
+            split = (i + 1) / (num_waypoints)
+            waypoint_x = curr_pos[0] + split * (goal[0] - curr_pos[0])
+            waypoint_y = curr_pos[1] + split * (goal[1] - curr_pos[1])
+            waypoints.append((waypoint_x, waypoint_y))
+        return waypoints
+    
+    def get_current_position(self):
+        print("curr")
+        trans = self.tf_buffer.lookup_transform('odom', 'base_link', rclpy.time.Time())
+        x = trans.transform.translation.x
+        y = trans.transform.translation.y
+        return (x, y)
 
     # ------------------------------------------------------------------
     # Utility
