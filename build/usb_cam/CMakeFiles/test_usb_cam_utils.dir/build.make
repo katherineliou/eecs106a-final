@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam
+CMAKE_SOURCE_DIR = /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam
+CMAKE_BINARY_DIR = /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam
 
 # Include any dependencies generated for this target.
 include CMakeFiles/test_usb_cam_utils.dir/depend.make
@@ -70,18 +70,18 @@ include CMakeFiles/test_usb_cam_utils.dir/progress.make
 include CMakeFiles/test_usb_cam_utils.dir/flags.make
 
 CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: CMakeFiles/test_usb_cam_utils.dir/flags.make
-CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp
+CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp
 CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: CMakeFiles/test_usb_cam_utils.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o -MF CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o.d -o CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o -c /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o -MF CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o.d -o CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o -c /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp
 
 CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp > CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp > CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.i
 
 CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp -o CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp -o CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.s
 
 # Object files for target test_usb_cam_utils
 test_usb_cam_utils_OBJECTS = \
@@ -150,7 +150,7 @@ test_usb_cam_utils: /usr/lib/x86_64-linux-gnu/libopencv_photo.so.4.5.4d
 test_usb_cam_utils: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.5.4d
 test_usb_cam_utils: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.5.4d
 test_usb_cam_utils: CMakeFiles/test_usb_cam_utils.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_usb_cam_utils"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_usb_cam_utils"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_usb_cam_utils.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -162,6 +162,6 @@ CMakeFiles/test_usb_cam_utils.dir/clean:
 .PHONY : CMakeFiles/test_usb_cam_utils.dir/clean
 
 CMakeFiles/test_usb_cam_utils.dir/depend:
-	cd /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam/CMakeFiles/test_usb_cam_utils.dir/DependInfo.cmake --color=$(COLOR)
+	cd /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam/CMakeFiles/test_usb_cam_utils.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/test_usb_cam_utils.dir/depend
 

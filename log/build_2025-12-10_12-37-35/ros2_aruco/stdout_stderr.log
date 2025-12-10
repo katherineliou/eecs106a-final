@@ -12,9 +12,9 @@ running install
 running install_lib
 running install_data
 running install_egg_info
-removing '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/python3.10/site-packages/ros2_aruco-0.1.0-py3.10.egg-info' (and everything under it)
-Copying ../../../build/ros2_aruco/ros2_aruco.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/python3.10/site-packages/ros2_aruco-0.1.0-py3.10.egg-info
+removing '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/python3.10/site-packages/ros2_aruco-0.1.0-py3.10.egg-info' (and everything under it)
+Copying ../../../build/ros2_aruco/ros2_aruco.egg-info to /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/python3.10/site-packages/ros2_aruco-0.1.0-py3.10.egg-info
 running install_scripts
-Installing aruco_generate_marker script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/ros2_aruco
-Installing aruco_node script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/ros2_aruco
-writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/ros2_aruco/install.log'
+Installing aruco_generate_marker script to /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/ros2_aruco
+Installing aruco_node script to /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco/lib/ros2_aruco
+writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco/install.log'

@@ -12,7 +12,7 @@ running install
 running install_lib
 running install_data
 running install_egg_info
-removing '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info' (and everything under it)
-Copying ../../build/final/final.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info
+removing '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/final/final.egg-info to /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info
 running install_scripts
-writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/install.log'
+writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/install.log'

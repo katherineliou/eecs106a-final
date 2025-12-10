@@ -2,7 +2,7 @@
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam")
+  set(CMAKE_INSTALL_PREFIX "/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 

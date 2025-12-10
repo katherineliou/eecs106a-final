@@ -1,0 +1,144 @@
+[0.812s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --build /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces -- -j32 -l32
+[1.325s] [  3%] Built target ros2_aruco_interfaces__cpp
+[1.326s] [ 12%] Built target ros2_aruco_interfaces__rosidl_generator_c
+[1.326s] [ 22%] Built target ros2_aruco_interfaces__rosidl_typesupport_cpp
+[1.326s] [ 48%] Built target ros2_aruco_interfaces__rosidl_typesupport_fastrtps_cpp
+[1.326s] [ 67%] Built target ros2_aruco_interfaces__rosidl_typesupport_introspection_cpp
+[1.327s] [ 70%] Built target ros2_aruco_interfaces__rosidl_typesupport_fastrtps_c
+[1.327s] [ 70%] Built target ros2_aruco_interfaces__rosidl_typesupport_introspection_c
+[1.328s] [ 70%] Built target ros2_aruco_interfaces__rosidl_typesupport_c
+[1.328s] [ 70%] Built target ament_cmake_python_copy_ros2_aruco_interfaces
+[1.328s] [ 70%] Built target ros2_aruco_interfaces
+[1.328s] [ 74%] Built target ros2_aruco_interfaces__py
+[1.329s] [ 80%] Built target ros2_aruco_interfaces__rosidl_generator_py
+[1.329s] [100%] Built target ros2_aruco_interfaces__rosidl_typesupport_c__pyext
+[1.331s] [100%] Built target ros2_aruco_interfaces__rosidl_typesupport_fastrtps_c__pyext
+[1.331s] [100%] Built target ros2_aruco_interfaces__rosidl_typesupport_introspection_c__pyext
+[1.331s] running egg_info
+[1.332s] writing ros2_aruco_interfaces.egg-info/PKG-INFO
+[1.332s] writing dependency_links to ros2_aruco_interfaces.egg-info/dependency_links.txt
+[1.334s] writing top-level names to ros2_aruco_interfaces.egg-info/top_level.txt
+[1.334s] reading manifest file 'ros2_aruco_interfaces.egg-info/SOURCES.txt'
+[1.334s] writing manifest file 'ros2_aruco_interfaces.egg-info/SOURCES.txt'
+[1.344s] [100%] Built target ament_cmake_python_build_ros2_aruco_interfaces_egg
+[1.396s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --build /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces -- -j32 -l32
+[1.413s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --install /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces
+[1.425s] -- Install configuration: ""
+[1.427s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ament_index/resource_index/rosidl_interfaces/ros2_aruco_interfaces
+[1.429s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces
+[1.430s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg
+[1.431s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/aruco_markers.h
+[1.432s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/rosidl_generator_c__visibility_control.h
+[1.433s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail
+[1.434s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__functions.c
+[1.435s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__functions.h
+[1.436s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__struct.h
+[1.437s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__type_support.h
+[1.438s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/library_path.sh
+[1.439s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/library_path.dsv
+[1.444s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_generator_c.so
+[1.447s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces
+[1.449s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg
+[1.451s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail
+[1.452s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__rosidl_typesupport_fastrtps_c.h
+[1.453s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[1.456s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_typesupport_fastrtps_c.so
+[1.459s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces
+[1.461s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg
+[1.463s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/aruco_markers.hpp
+[1.463s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
+[1.464s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail
+[1.466s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__builder.hpp
+[1.466s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__struct.hpp
+[1.468s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__traits.hpp
+[1.468s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__type_support.hpp
+[1.468s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces
+[1.470s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg
+[1.472s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail
+[1.473s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__rosidl_typesupport_fastrtps_cpp.hpp
+[1.474s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/dds_fastrtps
+[1.476s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[1.481s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_typesupport_fastrtps_cpp.so
+[1.487s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces
+[1.488s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg
+[1.490s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail
+[1.492s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__rosidl_typesupport_introspection_c.h
+[1.492s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__type_support.c
+[1.493s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[1.497s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_typesupport_introspection_c.so
+[1.503s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_typesupport_c.so
+[1.507s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces
+[1.509s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg
+[1.510s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail
+[1.512s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__rosidl_typesupport_introspection_cpp.hpp
+[1.513s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/include/ros2_aruco_interfaces/ros2_aruco_interfaces/msg/detail/aruco_markers__type_support.cpp
+[1.517s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_typesupport_introspection_cpp.so
+[1.524s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_typesupport_cpp.so
+[1.529s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/pythonpath.sh
+[1.531s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/pythonpath.dsv
+[1.533s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces-0.1.0-py3.10.egg-info
+[1.534s] -- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces-0.1.0-py3.10.egg-info/PKG-INFO
+[1.541s] -- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces-0.1.0-py3.10.egg-info/dependency_links.txt
+[1.552s] -- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces-0.1.0-py3.10.egg-info/top_level.txt
+[1.565s] -- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces-0.1.0-py3.10.egg-info/SOURCES.txt
+[1.572s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces
+[1.573s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/__init__.py
+[1.574s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/msg
+[1.575s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/msg/_aruco_markers.py
+[1.576s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/msg/_aruco_markers_s.c
+[1.577s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/msg/__init__.py
+[1.578s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/_ros2_aruco_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+[1.579s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/_ros2_aruco_interfaces_s.ep.rosidl_typesupport_introspection_c.c
+[1.580s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/_ros2_aruco_interfaces_s.ep.rosidl_typesupport_c.c
+[1.580s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/libros2_aruco_interfaces__rosidl_generator_py.so
+[1.582s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/ros2_aruco_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[1.583s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/ros2_aruco_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[1.583s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/ros2_aruco_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[1.629s] Listing '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces'...
+[1.630s] Listing '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/msg'...
+[1.635s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/ros2_aruco_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[1.642s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/ros2_aruco_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[1.649s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/local/lib/python3.10/dist-packages/ros2_aruco_interfaces/ros2_aruco_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[1.656s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/lib/libros2_aruco_interfaces__rosidl_generator_py.so
+[1.661s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/msg/ArucoMarkers.idl
+[1.662s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/msg/ArucoMarkers.msg
+[1.664s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ament_index/resource_index/package_run_dependencies/ros2_aruco_interfaces
+[1.665s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ament_index/resource_index/parent_prefix_path/ros2_aruco_interfaces
+[1.666s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/ament_prefix_path.sh
+[1.667s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/ament_prefix_path.dsv
+[1.668s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/path.sh
+[1.669s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/environment/path.dsv
+[1.669s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/local_setup.bash
+[1.670s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/local_setup.sh
+[1.671s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/local_setup.zsh
+[1.673s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/local_setup.dsv
+[1.674s] -- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/package.dsv
+[1.682s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ament_index/resource_index/packages/ros2_aruco_interfaces
+[1.687s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_generator_cExport.cmake
+[1.688s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_generator_cExport-noconfig.cmake
+[1.692s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_typesupport_fastrtps_cExport.cmake
+[1.693s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[1.696s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_generator_cppExport.cmake
+[1.699s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake
+[1.700s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[1.704s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_introspection_cExport.cmake
+[1.705s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[1.708s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_cExport.cmake
+[1.709s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_cExport-noconfig.cmake
+[1.712s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_introspection_cppExport.cmake
+[1.713s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[1.717s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_cppExport.cmake
+[1.718s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfaces__rosidl_typesupport_cppExport-noconfig.cmake
+[1.721s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_generator_pyExport.cmake
+[1.722s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/export_ros2_aruco_interfaces__rosidl_generator_pyExport-noconfig.cmake
+[1.723s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/rosidl_cmake-extras.cmake
+[1.723s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake
+[1.724s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake
+[1.725s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ament_cmake_export_libraries-extras.cmake
+[1.726s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ament_cmake_export_targets-extras.cmake
+[1.726s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[1.727s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[1.728s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfacesConfig.cmake
+[1.729s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/cmake/ros2_aruco_interfacesConfig-version.cmake
+[1.730s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/ros2_aruco_interfaces/share/ros2_aruco_interfaces/package.xml
+[1.834s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --install /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/ros2_aruco_interfaces

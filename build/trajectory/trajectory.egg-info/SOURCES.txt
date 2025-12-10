@@ -1,0 +1,16 @@
+package.xml
+setup.cfg
+setup.py
+../../build/trajectory/trajectory.egg-info/PKG-INFO
+../../build/trajectory/trajectory.egg-info/SOURCES.txt
+../../build/trajectory/trajectory.egg-info/dependency_links.txt
+../../build/trajectory/trajectory.egg-info/entry_points.txt
+../../build/trajectory/trajectory.egg-info/requires.txt
+../../build/trajectory/trajectory.egg-info/top_level.txt
+../../build/trajectory/trajectory.egg-info/zip-safe
+resource/trajectory
+test/test_copyright.py
+test/test_flake8.py
+test/test_pep257.py
+trajectory/__init__.py
+trajectory/trajectory.py

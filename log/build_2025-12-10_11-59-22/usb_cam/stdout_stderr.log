@@ -40,7 +40,7 @@
 [0mIn this package, headers install destination is set to `include` by ament_auto_package. It is recommended to install `include/usb_cam` instead and will be the default behavior of ament_auto_package from ROS 2 Kilted Kaiju. On distributions before Kilted, ament_auto_package behaves the same way when you use USE_SCOPED_HEADER_INSTALL_DIR option.[0m
 -- Added test 'copyright' to check source files copyright and LICENSE
 -- Added test 'cppcheck' to perform static code analysis on C / C++ code
--- Configured cppcheck include dirs: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/include
+-- Configured cppcheck include dirs: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/include
 -- Configured cppcheck exclude dirs and/or files: 
 -- Added test 'cpplint' to check C / C++ code against the Google style
 -- Configured cpplint exclude dirs and/or files: 
@@ -52,22 +52,34 @@
 -- Added test 'xmllint' to check XML markup files
 -- Configuring done
 -- Generating done
+<<<<<<<< HEAD:log/build_2025-12-10_11-59-22/usb_cam/stdout_stderr.log
 -- Build files have been written to: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam
 [ 21%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
 [ 28%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
 [ 28%] [32mBuilding CXX object CMakeFiles/usb_cam.dir/src/usb_cam.cpp.o[0m
 [ 28%] [32mBuilding CXX object CMakeFiles/usb_cam_node_exe.dir/rclcpp_components/node_main_usb_cam_node_exe.cpp.o[0m
+========
+-- Build files have been written to: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/usb_cam
+[ 21%] [32mBuilding CXX object CMakeFiles/usb_cam.dir/src/usb_cam.cpp.o[0m
+[ 28%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[ 28%] [32mBuilding CXX object CMakeFiles/usb_cam_node_exe.dir/rclcpp_components/node_main_usb_cam_node_exe.cpp.o[0m
+[ 28%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+>>>>>>>> 94f4b0b29b18b57d06231520008f9ad694e5ad91:log/build_2025-12-09_18-40-35/usb_cam/stdout_stderr.log
 [ 35%] [32m[1mLinking CXX static library libgtest_main.a[0m
 [ 35%] Built target gtest_main
 [ 42%] [32m[1mLinking CXX shared library libusb_cam.so[0m
 [ 42%] Built target usb_cam
 [ 50%] [32mBuilding CXX object CMakeFiles/usb_cam_node.dir/src/usb_cam_node.cpp.o[0m
-[ 57%] [32m[1mLinking CXX static library libgtest.a[0m
-[ 64%] [32m[1mLinking CXX executable usb_cam_node_exe[0m
+[ 57%] [32m[1mLinking CXX executable usb_cam_node_exe[0m
+[ 64%] [32m[1mLinking CXX static library libgtest.a[0m
+[ 64%] Built target usb_cam_node_exe
 [ 64%] Built target gtest
 [ 64%] Built target usb_cam_node_exe
 [ 78%] [32mBuilding CXX object CMakeFiles/test_pixel_formats.dir/test/test_pixel_formats.cpp.o[0m
+<<<<<<<< HEAD:log/build_2025-12-10_11-59-22/usb_cam/stdout_stderr.log
 [ 78%] [32mBuilding CXX object CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o[0m
+========
+>>>>>>>> 94f4b0b29b18b57d06231520008f9ad694e5ad91:log/build_2025-12-09_18-40-35/usb_cam/stdout_stderr.log
 [ 85%] [32m[1mLinking CXX executable test_usb_cam_utils[0m
 [ 92%] [32m[1mLinking CXX executable test_pixel_formats[0m
 [ 92%] Built target test_usb_cam_utils
@@ -75,58 +87,58 @@
 [100%] [32m[1mLinking CXX shared library libusb_cam_node.so[0m
 [100%] Built target usb_cam_node
 -- Install configuration: ""
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/library_path.sh
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/library_path.dsv
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/usb_cam_node_exe
--- Set runtime path of "/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/usb_cam_node_exe" to ""
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/show_image.py
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam.so
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so
--- Set runtime path of "/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so" to ""
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/constants.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/conversions.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/av_pixel_format_helper.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/m420.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/mjpeg.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/mono.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/pixel_format_base.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/rgb.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/utils.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/uyvy.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/yuyv.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/usb_cam.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/usb_cam_node.hpp
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/utils.hpp
--- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/__init__.py
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/camera.launch.py
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/camera_config.py
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/c922_pro_stream_webcam.yaml
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/camera_info.yaml
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params.yaml
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params_1.yaml
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params_2.yaml
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/package_run_dependencies/usb_cam
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/parent_prefix_path/usb_cam
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/ament_prefix_path.sh
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/ament_prefix_path.dsv
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/path.sh
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/path.dsv
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.bash
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.sh
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.zsh
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.dsv
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/package.dsv
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/packages/usb_cam
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/rclcpp_components/usb_cam
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_libraries-extras.cmake
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_dependencies-extras.cmake
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_include_directories-extras.cmake
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/usb_camConfig.cmake
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/usb_camConfig-version.cmake
--- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/package.xml
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/library_path.sh
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/library_path.dsv
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/usb_cam_node_exe
+-- Set runtime path of "/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/usb_cam_node_exe" to ""
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/show_image.py
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam.so
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so
+-- Set runtime path of "/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so" to ""
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/constants.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/conversions.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/av_pixel_format_helper.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/m420.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/mjpeg.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/mono.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/pixel_format_base.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/rgb.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/utils.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/uyvy.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/yuyv.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/usb_cam.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/usb_cam_node.hpp
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/utils.hpp
+-- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/__init__.py
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/camera.launch.py
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/camera_config.py
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/c922_pro_stream_webcam.yaml
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/camera_info.yaml
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params.yaml
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params_1.yaml
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params_2.yaml
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/package_run_dependencies/usb_cam
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/parent_prefix_path/usb_cam
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/ament_prefix_path.sh
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/ament_prefix_path.dsv
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/path.sh
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/path.dsv
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.bash
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.sh
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.zsh
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.dsv
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/package.dsv
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/packages/usb_cam
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/rclcpp_components/usb_cam
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_libraries-extras.cmake
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/usb_camConfig.cmake
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/usb_camConfig-version.cmake
+-- Installing: /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/package.xml
