@@ -1,0 +1,20 @@
+[2.243s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/final': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/final build --build-base /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/build install --record /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/install.log --single-version-externally-managed install_data
+[2.508s] running egg_info
+[2.510s] writing ../../build/final/final.egg-info/PKG-INFO
+[2.513s] writing dependency_links to ../../build/final/final.egg-info/dependency_links.txt
+[2.517s] writing entry points to ../../build/final/final.egg-info/entry_points.txt
+[2.520s] writing requirements to ../../build/final/final.egg-info/requires.txt
+[2.522s] writing top-level names to ../../build/final/final.egg-info/top_level.txt
+[2.530s] reading manifest file '../../build/final/final.egg-info/SOURCES.txt'
+[2.534s] writing manifest file '../../build/final/final.egg-info/SOURCES.txt'
+[2.538s] running build
+[2.538s] running build_py
+[2.538s] running install
+[2.539s] running install_lib
+[2.542s] running install_data
+[2.543s] running install_egg_info
+[2.544s] removing '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info' (and everything under it)
+[2.551s] Copying ../../build/final/final.egg-info to /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info
+[2.606s] running install_scripts
+[2.634s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/install.log'
+[2.653s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/final' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/final build --build-base /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/build install --record /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/build/final/install.log --single-version-externally-managed install_data

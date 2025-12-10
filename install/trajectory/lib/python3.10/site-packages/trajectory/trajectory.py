@@ -45,28 +45,26 @@ class TrajectorySubscriber(Node):
     def __init__(self):
         super().__init__('trajectory_subscriber')
 
-        # Subscribe to 3D position published by your detector node
         self.pos_sub = self.create_subscription(PointStamped, '/trash_position', self.position_callback, 10)
 
-        # Publisher for RViz markers
         self.trajectory_pub = self.create_publisher(MarkerArray, '/trajectory_marker_array', 10)
 
-        self.positions = []  # [(x, y, z), ...]
-        self.timestamps = []  # [timestamp, ...]
+        self.positions = []
+        self.timestamps = []
         self.marker_array = MarkerArray()
 
         # Kalman Filter setup
-        initial_state = [0, 0]  # Initial position = 0, initial velocity = 0
-        initial_covariance = [[1, 0], [0, 1]]  # Initial uncertainty
-        process_noise = [0.1, 0.1]  # Assumed small process noise
-        measurement_noise = [1]  # Assume a bit more noise for measurement
+        initial_state = [0, 0]
+        initial_covariance = [[1, 0], [0, 1]]
+        process_noise = [0.1, 0.1]
+        measurement_noise = [1] 
         
         # Initialize Kalman filter for each axis (x, y, z)
         self.kf_x = KalmanFilter(initial_state, initial_covariance, process_noise, measurement_noise)
         self.kf_y = KalmanFilter(initial_state, initial_covariance, process_noise, measurement_noise)
         self.kf_z = KalmanFilter(initial_state, initial_covariance, process_noise, measurement_noise)
 
-        self.smoothing_factor = 0.2  # 0.0 = no smoothing, 1.0 = full smoothing
+        self.smoothing_factor = 0.2 
 
         self.get_logger().info("Trajectory Visualizer Node started.")
 
@@ -77,19 +75,28 @@ class TrajectorySubscriber(Node):
         Y = msg.point.y
         Z = msg.point.z
 
-        # Use Kalman filter to get the smoothed positions
-        delta_time = 1.0  # Assume a fixed timestep (can be calculated based on timestamps)
+        delta_time = 1.0 
 
-        smoothed_X = self.kf_x.update(X)  # Update and get smoothed X
-        smoothed_Y = self.kf_y.update(Y)  # Update and get smoothed Y
-        smoothed_Z = self.kf_z.update(Z)  # Update and get smoothed Z
+        smoothed_X = self.kf_x.update(X)
+        smoothed_Y = self.kf_y.update(Y)
+        smoothed_Z = self.kf_z.update(Z)
 
-        # Save smoothed point + timestamp
+        # Save the smoothed point and timestamp
         self.positions.append((smoothed_X, smoothed_Y, smoothed_Z))
         self.timestamps.append(msg.header.stamp)
 
-        # Update markers
-        self.update_markers(frame_id=msg.header.frame_id)
+        self.kf_x.predict(10)
+        self.kf_y.predict(10)
+        self.kf_z.predict(10)
+
+        predicted_X = self.kf_x.state[0]
+        predicted_Y = self.kf_y.state[0]
+        predicted_Z = self.kf_z.state[0]
+
+        self.get_logger().info(f"Predicted position in 10 seconds: x={predicted_X:.3f}, y={predicted_Y:.3f}, z={predicted_Z:.3f}")
+
+        # Update markers for RViz
+        self.update_markers(frame_id='map')
 
     def update_markers(self, frame_id="camera1"):
         """Create a sphere marker for each recorded position."""
@@ -108,9 +115,9 @@ class TrajectorySubscriber(Node):
             marker.pose.position.y = pos[1]
             marker.pose.position.z = pos[2]
 
-            marker.scale.x = 0.04
-            marker.scale.y = 0.04
-            marker.scale.z = 0.04
+            marker.scale.x = 0.5
+            marker.scale.y = 0.5
+            marker.scale.z = 0.5
 
             marker.color = ColorRGBA()
             marker.color.r = 1.0
@@ -119,6 +126,7 @@ class TrajectorySubscriber(Node):
             marker.color.a = 1.0
 
             self.marker_array.markers.append(marker)
+            self.get_logger().info(f"Marker {i}: x={pos[0]:.3f}, y={pos[1]:.3f}, z={pos[2]:.3f}")
 
         # Publish to RViz
         self.trajectory_pub.publish(self.marker_array)

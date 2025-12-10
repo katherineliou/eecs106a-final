@@ -81,12 +81,22 @@ class TrajectorySubscriber(Node):
         smoothed_Y = self.kf_y.update(Y)
         smoothed_Z = self.kf_z.update(Z)
 
-        # Save smoothed point + timestamp
+        # Save the smoothed point and timestamp
         self.positions.append((smoothed_X, smoothed_Y, smoothed_Z))
         self.timestamps.append(msg.header.stamp)
 
-        # Update markers
-        self.update_markers(frame_id=msg.header.frame_id)
+        self.kf_x.predict(10)
+        self.kf_y.predict(10)
+        self.kf_z.predict(10)
+
+        predicted_X = self.kf_x.state[0]
+        predicted_Y = self.kf_y.state[0]
+        predicted_Z = self.kf_z.state[0]
+
+        self.get_logger().info(f"Predicted position in 10 seconds: x={predicted_X:.3f}, y={predicted_Y:.3f}, z={predicted_Z:.3f}")
+
+        # Update markers for RViz
+        self.update_markers(frame_id='map')
 
     def update_markers(self, frame_id="camera1"):
         """Create a sphere marker for each recorded position."""
@@ -105,9 +115,9 @@ class TrajectorySubscriber(Node):
             marker.pose.position.y = pos[1]
             marker.pose.position.z = pos[2]
 
-            marker.scale.x = 0.04
-            marker.scale.y = 0.04
-            marker.scale.z = 0.04
+            marker.scale.x = 0.5
+            marker.scale.y = 0.5
+            marker.scale.z = 0.5
 
             marker.color = ColorRGBA()
             marker.color.r = 1.0
@@ -116,6 +126,7 @@ class TrajectorySubscriber(Node):
             marker.color.a = 1.0
 
             self.marker_array.markers.append(marker)
+            self.get_logger().info(f"Marker {i}: x={pos[0]:.3f}, y={pos[1]:.3f}, z={pos[2]:.3f}")
 
         # Publish to RViz
         self.trajectory_pub.publish(self.marker_array)
