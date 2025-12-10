@@ -27,13 +27,14 @@ class ItemTrackerSubscriber(Node):
         #self.create_timer(0.01, self.image_callback)
 
     def image_callback(self, msg):
+        print('Work')
         # convert image to rgb8
         # options for desired_enconding are: passthrough (used for depth); rgb8, bgr8, mono8, rgba8
         cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
         # converts bgr8 to hsv (should be better then bgr detection)
         hsv_image = cv2.cvtColor(cv_image, cv2.COLOR_BGR2HSV)
         mask = cv2.inRange(hsv_image, self.lower, self.upper)
-        
+        print('0')
         y_index, x_index = np.nonzero(mask)
         if len(x_index) > 10:
             x = x_index.mean()
