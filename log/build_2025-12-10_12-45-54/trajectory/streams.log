@@ -1,0 +1,37 @@
+[1.795s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/trajectory': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/trajectory build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/install.log --single-version-externally-managed install_data
+[2.011s] running egg_info
+[2.011s] creating ../../build/trajectory/trajectory.egg-info
+[2.012s] writing ../../build/trajectory/trajectory.egg-info/PKG-INFO
+[2.023s] writing dependency_links to ../../build/trajectory/trajectory.egg-info/dependency_links.txt
+[2.029s] writing entry points to ../../build/trajectory/trajectory.egg-info/entry_points.txt
+[2.033s] writing requirements to ../../build/trajectory/trajectory.egg-info/requires.txt
+[2.038s] writing top-level names to ../../build/trajectory/trajectory.egg-info/top_level.txt
+[2.044s] writing manifest file '../../build/trajectory/trajectory.egg-info/SOURCES.txt'
+[2.053s] reading manifest file '../../build/trajectory/trajectory.egg-info/SOURCES.txt'
+[2.057s] writing manifest file '../../build/trajectory/trajectory.egg-info/SOURCES.txt'
+[2.061s] running build
+[2.061s] running build_py
+[2.063s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build
+[2.063s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build/lib
+[2.064s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build/lib/trajectory
+[2.066s] copying trajectory/__init__.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build/lib/trajectory
+[2.073s] copying trajectory/trajectory.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build/lib/trajectory
+[2.080s] running install
+[2.080s] running install_lib
+[2.084s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory
+[2.085s] copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build/lib/trajectory/__init__.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory
+[2.093s] copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build/lib/trajectory/trajectory.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory
+[2.104s] byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory/__init__.py to __init__.cpython-310.pyc
+[2.111s] byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory/trajectory.py to trajectory.cpython-310.pyc
+[2.120s] running install_data
+[2.121s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/share/ament_index
+[2.121s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/share/ament_index/resource_index
+[2.122s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/share/ament_index/resource_index/packages
+[2.124s] copying resource/trajectory -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/share/ament_index/resource_index/packages
+[2.133s] copying package.xml -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/share/trajectory
+[2.139s] running install_egg_info
+[2.142s] Copying ../../build/trajectory/trajectory.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory-0.0.0-py3.10.egg-info
+[2.201s] running install_scripts
+[2.220s] Installing trajectory script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/trajectory
+[2.225s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/install.log'
+[2.301s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/trajectory' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/trajectory build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/install.log --single-version-externally-managed install_data

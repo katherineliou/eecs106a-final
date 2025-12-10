@@ -34,10 +34,6 @@ class ItemTrackerSubscriber(Node):
         # converts bgr8 to hsv (should be better then bgr detection)
         hsv_image = cv2.cvtColor(cv_image, cv2.COLOR_BGR2HSV)
         mask = cv2.inRange(hsv_image, self.lower, self.upper)
-<<<<<<< HEAD
-        print('0')
-=======
->>>>>>> 94f4b0b29b18b57d06231520008f9ad694e5ad91
         y_index, x_index = np.nonzero(mask)
         if len(x_index) > 10:
             x = x_index.mean()

@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/include -isystem /opt/ros/humble/src/gtest_vendor/include -isystem /usr/include/opencv4
+CXX_INCLUDES = -I/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/include -isystem /opt/ros/humble/src/gtest_vendor/include -isystem /usr/include/opencv4
 
 CXX_FLAGS = -Wall -Wextra -Wpedantic -Werror
 

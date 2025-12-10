@@ -1,5 +1,5 @@
 CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: \
- /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp \
+ /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/test/test_usb_cam_utils.cpp \
  /usr/include/stdc-predef.h \
  /opt/ros/humble/src/gtest_vendor/include/gtest/gtest.h \
  /usr/include/c++/11/cstddef \
@@ -269,7 +269,7 @@ CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: \
  /usr/include/x86_64-linux-gnu/libavutil/avconfig.h \
  /usr/include/x86_64-linux-gnu/libavutil/version.h \
  /usr/include/x86_64-linux-gnu/libavutil/macros.h \
- /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/include/usb_cam/utils.hpp \
+ /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/include/usb_cam/utils.hpp \
  /usr/include/fcntl.h /usr/include/x86_64-linux-gnu/bits/fcntl.h \
  /usr/include/x86_64-linux-gnu/bits/fcntl-linux.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
@@ -314,5 +314,5 @@ CMakeFiles/test_usb_cam_utils.dir/test/test_usb_cam_utils.cpp.o: \
  /usr/include/c++/11/bits/fstream.tcc /usr/include/linux/videodev2.h \
  /usr/include/linux/v4l2-common.h /usr/include/linux/v4l2-controls.h \
  /usr/include/linux/const.h \
- /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/include/usb_cam/constants.hpp \
- /home/cc/ee106a/fa25/class/ee106a-ago/ros_workspaces/eecs106a-final/src/usb_cam/include/usb_cam/formats/utils.hpp
+ /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/include/usb_cam/constants.hpp \
+ /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/usb_cam/include/usb_cam/formats/utils.hpp
