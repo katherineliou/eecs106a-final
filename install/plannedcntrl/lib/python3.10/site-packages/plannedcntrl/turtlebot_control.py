@@ -24,15 +24,69 @@ class TurtleBotController(Node):
         self.Kd = np.diag([-0.5, 0.5])
         self.Ki = np.diag([-0.1, 0.1])
 
+        # added
+        self.Kp_lin = 0.8
+        self.Kp_ang = 2.0
+        self.goal = None
+        self.goal_valid = False
+
         # Subscriber
         self.create_subscription(PointStamped, '/trash_position', self.planning_callback, 10)
+
+        # added
+        self.create_timer(0.05, self.controller)
 
         self.get_logger().info('TurtleBot controller node initialized.')
 
     # ------------------------------------------------------------------
     # Main waypoint controller
     # ------------------------------------------------------------------
-    def controller(self, waypoint):
+    def controller(self):
+        if not self.goal_valid or self.goal is None:
+            self.pub.publish(Twist())       # stop if no ball detected
+            return 
+
+        try:
+            trans = self.tf_buffer.lookup_transform('odom', 'base_link', rclpy.time.Time())
+        except Exception as e:
+            self.get_logger().warn(f"TF lookup failed: {e}")
+            return
+        
+        x1 = trans.transform.translation.x
+        y1 = trans.transform.translation.y
+        q = trans.transform.rotation
+
+        roll, pitch, yaw = euler.quat2euler([q.w, q.x, q.y, q.z])
+        targ_x, targ_y = self.goal
+
+        dx = targ_x - x1
+        dy = targ_y - y1
+
+        x_err = dx * np.cos(yaw) + dy * np.sin(yaw)
+        y_err = -dx * np.sin(yaw) + dy * np.cos(yaw)
+        yaw_err = math.atan2(y_err, x_err)
+
+        if abs(x_err) < 0.03 and abs(yaw_err) < 0.2:
+            self.pub.publish(Twist())
+            self.get_logger().info("Waypoint reached, moving to next.")
+            return
+
+        lin_vel = self.Kp_lin * x_err
+        ang_vel = self.Kp_ang * yaw_err
+        
+        # clamp to reasonable speeds
+        lin_vel = float(np.clip(lin_vel, -0.15, 0.15))
+        ang_vel = float(np.clip(ang_vel, -1.0, 1.0))
+
+        if x_err < 0:
+            lin_vel = 0.0
+        
+        cmd = Twist()
+        cmd.linear.x = lin_vel
+        cmd.angular.z = ang_vel
+        self.pub.publish(cmd)
+
+        '''
         print("at all")
         x_err = 0
         yaw_err = 0
@@ -106,16 +160,26 @@ class TurtleBotController(Node):
             self.pub.publish(control_cmd)
 
             time.sleep(0.1)
+            '''
 
     # ------------------------------------------------------------------
     # Callback when goal point is published
     # ------------------------------------------------------------------
     def planning_callback(self, msg: PointStamped):
-        trajectory = self.plan_curved_trajectory((msg.point.x, msg.point.y))
+        # try:
+        #     goal_odom = self.tf_buffer.transform(msg, 'odom')
+        # except Exception as e:
+        #     self.get_logger().warn(f"Transform failed: {e}")
+        #     self.goal_valid = False
+        #     return
+        self.goal = (msg.point.x, msg.point.y)
+        self.goal_valid = True
+        
+        # trajectory = self.plan_curved_trajectory((msg.point.x, msg.point.y))
 
-        for waypoint in trajectory:
-            self.get_logger().info(f"Waypoint: X: {waypoint[0]}, Y: {waypoint[1]}")
-            self.controller(waypoint)
+        # for waypoint in trajectory:
+        #     self.get_logger().info(f"Waypoint: X: {waypoint[0]}, Y: {waypoint[1]}")
+        #     self.controller(waypoint)
 
     def plan_curved_trajectory(self, goal):
         print(f"{goal}")
