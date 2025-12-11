@@ -36,6 +36,12 @@ class TurtleBotController(Node):
         print("at all")
         x_err = 0
         yaw_err = 0
+
+        # added
+        Kp_lin = 0.8
+        Kp_ang = 2.0
+
+
         while rclpy.ok():
             print("where")
             rclpy.spin_once(self, timeout_sec=0.1)
@@ -53,29 +59,50 @@ class TurtleBotController(Node):
 
             print("Waypoint", waypoint)
             targ_x, targ_y = waypoint
-            transformation = np.array([[np.cos(yaw), -np.sin(yaw), -x1],
-                                [np.sin(yaw), np.cos(yaw), -y1],
-                                [0, 0, 1]])
-            new_p = transformation @ np.array([targ_x, targ_y, 1])
+            # transformation = np.array([[np.cos(yaw), -np.sin(yaw), -x1],
+            #                     [np.sin(yaw), np.cos(yaw), -y1],
+            #                     [0, 0, 1]])
+            # new_p = transformation @ np.array([targ_x, targ_y, 1])
 
+            # added
+            dx = targ_x - x1
+            dy = targ_y - y1
+            x_err = dx * np.cos(yaw) + dy * np.sin(yaw)
+            y_err = -dx * np.sin(yaw) + dy * np.cos(yaw)
+            yaw_err = math.atan2(y_err, x_err)
 
-            print("Error", x_err, yaw_err)
+            print('error:', x_err, yaw_err)
             #TODO: Calculate x and yaw errors! 
-            x_err, dx_err = new_p[0], x_err - new_p[0]
-            yaw_err, dyaw_err = yaw, yaw_err - yaw
+            # x_err, dx_err = new_p[0], x_err - new_p[0]
+            # yaw_err, dyaw_err = yaw, yaw_err - yaw
+
 
             if abs(x_err) < 0.03 and abs(yaw_err) < 0.2:
                 self.get_logger().info("Waypoint reached, moving to next.")
                 return
 
-            delta_vec = np.array([x_err, yaw_err])
-            d_err = np.array([dx_err, dyaw_err])
-            output_vec = self.Kp @ delta_vec + self.Kd @ d_err
+            # delta_vec = np.array([x_err, yaw_err])
+            # d_err = np.array([dx_err, dyaw_err])
+            # output_vec = self.Kp @ delta_vec + self.Kd @ d_err
+
+            # added
+            lin_vel = Kp_lin * x_err
+            ang_vel = Kp_ang * yaw_err
+            
+            # clamp to reasonable speeds
+            lin_vel = float(np.clip(lin_vel, -0.15, 0.15))
+            ang_vel = float(np.clip(ang_vel, -1.0, 1.0))
             
 
             control_cmd = Twist()
-            control_cmd.linear.x = output_vec[0]
-            control_cmd.angular.z = output_vec[1]
+            # control_cmd.linear.x = output_vec[0]
+            # control_cmd.angular.z = output_vec[1]
+
+            # added
+            control_cmd.linear.x = lin_vel
+            control_cmd.angular.z = ang_vel
+
+
             self.pub.publish(control_cmd)
 
             time.sleep(0.1)
@@ -84,15 +111,14 @@ class TurtleBotController(Node):
     # Callback when goal point is published
     # ------------------------------------------------------------------
     def planning_callback(self, msg: PointStamped):
-        print("waypoint loop")
         trajectory = self.plan_curved_trajectory((msg.point.x, msg.point.y))
 
         for waypoint in trajectory:
             self.get_logger().info(f"Waypoint: X: {waypoint[0]}, Y: {waypoint[1]}")
             self.controller(waypoint)
-    
+
     def plan_curved_trajectory(self, goal):
-        print("plan")
+        print(f"{goal}")
         curr_pos = self.get_current_position()
         waypoints = []
         num_waypoints = 5

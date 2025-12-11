@@ -52,6 +52,7 @@ class TrajectorySubscriber(Node):
         self.positions = []
         self.timestamps = []
         self.marker_array = MarkerArray()
+        self.waypoints = []
 
         # Kalman Filter setup
         initial_state = [0, 0]
@@ -94,7 +95,13 @@ class TrajectorySubscriber(Node):
         predicted_Z = self.kf_z.state[0]
 
         self.get_logger().info(f"Predicted position in 10 seconds: x={predicted_X:.3f}, y={predicted_Y:.3f}, z={predicted_Z:.3f}")
-
+        predicted_pos_msg = PointStamped()
+        predicted_pos_msg.header.stamp = self.get_clock().now().to_msg()
+        predicted_pos_msg.header.frame_id = "map"  # or any other frame_id
+        predicted_pos_msg.point.x = predicted_X
+        predicted_pos_msg.point.y = predicted_Y
+        predicted_pos_msg.point.z = predicted_Z
+        self.predicted_pos_pub.publish(predicted_pos_msg)
         # Update markers for RViz
         self.update_markers(frame_id='map')
 
