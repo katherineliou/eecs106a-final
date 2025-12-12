@@ -161,7 +161,7 @@ class ItemTrackerSubscriber(Node):
     def filter_point(self, X, Y, Z):
         new = np.array([X, Y, Z], dtype=float)
 
-        if Z < 0.05 or Z > 5.0:
+        if Z < -0.2 or Z > 5.0:
             self.get_logger().warn("impossible depth")
             return self.filtered_point if self.filtered_point is not None else new
 

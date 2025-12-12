@@ -1,0 +1,65 @@
+[0.893s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --build /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam -- -j32 -l32
+[1.015s] [ 28%] Built target usb_cam
+[1.017s] [ 50%] Built target gtest_main
+[1.018s] [ 57%] Built target gtest
+[1.019s] [ 57%] Built target usb_cam_node_exe
+[1.072s] [ 78%] Built target test_usb_cam_utils
+[1.076s] [100%] Built target usb_cam_node
+[1.077s] [100%] Built target test_pixel_formats
+[1.103s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --build /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam -- -j32 -l32
+[1.120s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --install /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam
+[1.128s] -- Install configuration: ""
+[1.129s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/library_path.sh
+[1.129s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/library_path.dsv
+[1.130s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/usb_cam_node_exe
+[1.133s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/usb_cam/show_image.py
+[1.134s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam.so
+[1.136s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so
+[1.139s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include
+[1.141s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam
+[1.142s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/constants.hpp
+[1.143s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/conversions.hpp
+[1.144s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats
+[1.145s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/av_pixel_format_helper.hpp
+[1.146s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/m420.hpp
+[1.147s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/mjpeg.hpp
+[1.147s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/mono.hpp
+[1.148s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/pixel_format_base.hpp
+[1.152s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/rgb.hpp
+[1.152s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/utils.hpp
+[1.152s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/uyvy.hpp
+[1.153s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/formats/yuyv.hpp
+[1.153s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/usb_cam.hpp
+[1.153s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/usb_cam_node.hpp
+[1.153s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/include/usb_cam/utils.hpp
+[1.156s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/lib/libusb_cam_node.so
+[1.160s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch
+[1.161s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/__init__.py
+[1.162s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/camera.launch.py
+[1.163s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/launch/camera_config.py
+[1.163s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config
+[1.165s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/c922_pro_stream_webcam.yaml
+[1.165s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/camera_info.yaml
+[1.167s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params.yaml
+[1.168s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params_1.yaml
+[1.168s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/config/params_2.yaml
+[1.169s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/package_run_dependencies/usb_cam
+[1.169s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/parent_prefix_path/usb_cam
+[1.169s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/ament_prefix_path.sh
+[1.170s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/ament_prefix_path.dsv
+[1.171s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/path.sh
+[1.171s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/environment/path.dsv
+[1.171s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.bash
+[1.172s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.sh
+[1.173s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.zsh
+[1.174s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/local_setup.dsv
+[1.174s] -- Installing: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/package.dsv
+[1.182s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/packages/usb_cam
+[1.183s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/ament_index/resource_index/rclcpp_components/usb_cam
+[1.183s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_libraries-extras.cmake
+[1.184s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_dependencies-extras.cmake
+[1.184s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/ament_cmake_export_include_directories-extras.cmake
+[1.184s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/usb_camConfig.cmake
+[1.185s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/cmake/usb_camConfig-version.cmake
+[1.186s] -- Up-to-date: /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/usb_cam/share/usb_cam/package.xml
+[1.192s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/ros2_aruco:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final:/opt/ros/turtlebot3_ws/install/turtlebot3_teleop:/opt/ros/turtlebot3_ws/install/turtlebot3_example:/opt/ros/humble /usr/bin/cmake --install /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/usb_cam

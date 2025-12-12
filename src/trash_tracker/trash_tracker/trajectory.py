@@ -30,12 +30,15 @@ class TrashTrajectoryNode(Node):
 
     def get_curr_time(self, msg):
         # Get time from a poseStamped
-
         return float(msg.header.stamp.sec) + float(msg.header.stamp.nanosec) *1e-9
 
     def compute_velocity(self, prev_point, prev_time, curr_point, curr_time):
         # Calculates the velocity based on two positions
         time_diff = curr_time - prev_time
+        if time_diff < 1e-6:
+            self.get_logger().warn(f"Small time difference: {time_diff:.6f}s, skipping velocity calculation")
+            return np.array([0.0, 0.0])  # Return zero velocity to prevent further issues
+    
         return (curr_point - prev_point) / time_diff
 
     def estimate_interception_time(self, robot_pos, ball_pos):
@@ -44,6 +47,10 @@ class TrashTrajectoryNode(Node):
         return float(np.clip(time, 0.2, 1.5))
 
     def predict_pos(self, ball_pos, ball_vel, time):
+        if np.any(np.isnan(ball_vel)) or np.any(np.isinf(ball_vel)) or np.isnan(time) or np.isinf(time):
+            self.get_logger().warn(f"Invalid ball velocity or time: ball_vel={ball_vel}, time={time}")
+            return ball_pos[:2]
+        ball_vel = np.append(ball_vel, 0.0)
         p_future = ball_pos + ball_vel * time
         return p_future[:2]
     
@@ -59,6 +66,10 @@ class TrashTrajectoryNode(Node):
         velocity = self.compute_velocity(self.prev_point, self.prev_time, self.curr_point, self.curr_time)
         # This should be replaced by the legit position
         robot_pos = np.array([0.0, 0.0])
+
+        if np.any(np.isnan(velocity)) or np.any(np.isinf(velocity)):
+            self.get_logger().warn(f"Invalid velocity: {velocity}")
+            return
 
         time = self.estimate_interception_time(robot_pos, self.curr_point[:2])
         target_xy = self.predict_pos(self.curr_point, velocity, time)

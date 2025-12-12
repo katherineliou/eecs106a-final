@@ -23,7 +23,7 @@ class TurtleBotController(Node):
 
         self.pub = self.create_publisher(Twist, '/cmd_vel', 1)
 
-        self.sub = self.create_subscription(PoseStamped, '/trash_position', self.controller, 1)
+        self.sub = self.create_subscription(PoseStamped, '/final_trajectory_prediction', self.controller, 1)
         # self.timer = self.create_timer(0.1, self.controller)
         
         self.Kp = np.diag([2.0, 0.8])
@@ -41,22 +41,23 @@ class TurtleBotController(Node):
 
         distance = math.sqrt(x*x + y*y)
 
-        K1 = 1.2
+        K1 = -0.3
         #ang_vel = K1 * yaw_err
 
-        K2 = 0.25
+        K2 = 1.0
         #lin_vel = K2 * distance * np.cos(yaw_err)
 
         # something suspicious from kat
         yaw_thresh = 0.25
         dist_thresh = 0.10
 
-
-
-        # print(f"x={x:.3f}, y={y:.3f}, yaw_err={yaw_err:.3f}, dist={distance:.3f}")
+        print(f"x={x:.3f}, y={y:.3f}, yaw_err={yaw_err:.3f}, dist={distance:.3f}")
 
         if distance < dist_thresh:
-            self.pub.publish(Twist())
+            control_cmd = Twist()
+            control_cmd.linear.x = 0.0
+            control_cmd.angular.z = 0.0
+            self.pub.publish(control_cmd)
             return
         # if abs(yaw_err) > yaw_thresh:
         #     lin_vel = 0.0
@@ -64,6 +65,7 @@ class TurtleBotController(Node):
         else:
             lin_vel = K2 * distance * np.cos(yaw_err)
             ang_vel = K1 * yaw_err
+        print(f"lin_vel={lin_vel:.3f}, ang_vel{ang_vel:.3f}")
         
         print(f"x={x:.3f}, y={y:.3f}, yaw_err={yaw_err:.3f}, dist={distance:.3f}")
 
@@ -100,7 +102,7 @@ class TurtleBotController(Node):
             split = (i + 1) / (num_waypoints)
             waypoint_x = curr_pos[0] + split * (goal[0] - curr_pos[0])
             waypoint_y = curr_pos[1] + split * (goal[1] - curr_pos[1])
-            waypoints.append((waypoint_x, waypoint_y))
+            waypoints.append((waypoint_x0.0, waypoint_y))
         return waypoints
     
     def get_current_position(self):

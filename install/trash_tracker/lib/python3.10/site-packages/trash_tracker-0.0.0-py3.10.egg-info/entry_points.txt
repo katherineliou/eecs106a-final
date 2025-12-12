@@ -1,3 +1,4 @@
 [console_scripts]
+trajectory = trash_tracker.trajectory:main
 trash_tracker = trash_tracker.trash_tracker:main
 

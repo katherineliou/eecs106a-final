@@ -1,0 +1,26 @@
+running egg_info
+writing ../../build/trash_tracker/trash_tracker.egg-info/PKG-INFO
+writing dependency_links to ../../build/trash_tracker/trash_tracker.egg-info/dependency_links.txt
+writing entry points to ../../build/trash_tracker/trash_tracker.egg-info/entry_points.txt
+writing requirements to ../../build/trash_tracker/trash_tracker.egg-info/requires.txt
+writing top-level names to ../../build/trash_tracker/trash_tracker.egg-info/top_level.txt
+reading manifest file '../../build/trash_tracker/trash_tracker.egg-info/SOURCES.txt'
+writing manifest file '../../build/trash_tracker/trash_tracker.egg-info/SOURCES.txt'
+running build
+running build_py
+copying trash_tracker/trash_tracker.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/build/lib/trash_tracker
+copying trash_tracker/trajectory.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/build/lib/trash_tracker
+running install
+running install_lib
+copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/build/lib/trash_tracker/trajectory.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker
+copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/build/lib/trash_tracker/trash_tracker.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker
+byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker/trajectory.py to trajectory.cpython-310.pyc
+byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker/trash_tracker.py to trash_tracker.cpython-310.pyc
+running install_data
+running install_egg_info
+removing '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker-0.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/trash_tracker/trash_tracker.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker-0.0.0-py3.10.egg-info
+running install_scripts
+Installing trajectory script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/trash_tracker
+Installing trash_tracker script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/trash_tracker
+writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/install.log'

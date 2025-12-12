@@ -1,0 +1,24 @@
+[1.298s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/plannedcntrl': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/plannedcntrl build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/install.log --single-version-externally-managed install_data
+[1.538s] running egg_info
+[1.538s] writing ../../build/plannedcntrl/plannedcntrl.egg-info/PKG-INFO
+[1.542s] writing dependency_links to ../../build/plannedcntrl/plannedcntrl.egg-info/dependency_links.txt
+[1.544s] writing entry points to ../../build/plannedcntrl/plannedcntrl.egg-info/entry_points.txt
+[1.547s] writing requirements to ../../build/plannedcntrl/plannedcntrl.egg-info/requires.txt
+[1.549s] writing top-level names to ../../build/plannedcntrl/plannedcntrl.egg-info/top_level.txt
+[1.553s] reading manifest file '../../build/plannedcntrl/plannedcntrl.egg-info/SOURCES.txt'
+[1.556s] writing manifest file '../../build/plannedcntrl/plannedcntrl.egg-info/SOURCES.txt'
+[1.558s] running build
+[1.558s] running build_py
+[1.558s] copying plannedcntrl/turtlebot_control.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/build/lib/plannedcntrl
+[1.562s] running install
+[1.562s] running install_lib
+[1.564s] copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/build/lib/plannedcntrl/turtlebot_control.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/python3.10/site-packages/plannedcntrl
+[1.570s] byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/python3.10/site-packages/plannedcntrl/turtlebot_control.py to turtlebot_control.cpython-310.pyc
+[1.575s] running install_data
+[1.576s] running install_egg_info
+[1.577s] removing '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/python3.10/site-packages/plannedcntrl-0.0.0-py3.10.egg-info' (and everything under it)
+[1.582s] Copying ../../build/plannedcntrl/plannedcntrl.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/python3.10/site-packages/plannedcntrl-0.0.0-py3.10.egg-info
+[1.615s] running install_scripts
+[1.635s] Installing turtlebot_control script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/plannedcntrl
+[1.638s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/install.log'
+[1.686s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/plannedcntrl' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/plannedcntrl/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/plannedcntrl build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/plannedcntrl/install.log --single-version-externally-managed install_data
