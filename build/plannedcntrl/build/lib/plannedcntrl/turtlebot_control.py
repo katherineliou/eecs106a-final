@@ -9,6 +9,7 @@ import transforms3d.euler as euler
 from geometry_msgs.msg import TransformStamped, PoseStamped, Twist, PointStamped
 from tf2_geometry_msgs.tf2_geometry_msgs import do_transform_pose
 import time
+#from trash_tracker.trash_tracker import trash_tracker
 
 class TurtleBotController(Node):
     def __init__(self):
@@ -24,11 +25,15 @@ class TurtleBotController(Node):
 
         self.sub = self.create_subscription(PoseStamped, '/trash_position', self.controller, 1)
         # self.timer = self.create_timer(0.1, self.controller)
+        
+        self.Kp = np.diag([2.0, 0.8])
+        self.Kd = np.diag([-0.5, 0.5])
+        self.Ki = np.diag([-0.1, 0.1])
 
     # ------------------------------------------------------------------
     # Main waypoint controller
     # ------------------------------------------------------------------
-    def controller(self, msg: PoseStamped):
+    def controller(self, msg: PointStamped):
         x = msg.pose.position.x
         y = msg.pose.position.y
 
@@ -36,24 +41,23 @@ class TurtleBotController(Node):
 
         distance = math.sqrt(x*x + y*y)
 
-        K1 = -1.0
+        K1 = -0.8
         ang_vel = K1 * yaw_err
 
-        K2 = 0.3
+        K2 = 0.2
         lin_vel = K2 * distance * np.cos(yaw_err)
 
-        if distance < 0.05:
-            lin_vel = 0.0
-            ang_vel = 0.0
+        print(f"x={x:.3f}, y={y:.3f}, yaw_err={yaw_err:.3f}, dist={distance:.3f}")
 
-        print(lin_vel)
-        print(ang_vel)
-     
-        control_cmd = Twist()
-        control_cmd.linear.x = lin_vel
-        control_cmd.angular.z = ang_vel
-        self.pub.publish(control_cmd)
-    
+        if distance < 0.1:
+            # lin_vel = 0.0
+            # ang_vel = 0.0
+            self.pub.publish(Twist())
+        else:
+            control_cmd = Twist()
+            control_cmd.linear.x = lin_vel
+            control_cmd.angular.z = ang_vel
+            self.pub.publish(control_cmd)
 '''
     # ------------------------------------------------------------------
     # Callback when goal point is published

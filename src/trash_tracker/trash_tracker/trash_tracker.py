@@ -31,10 +31,21 @@ class ItemTrackerSubscriber(Node):
         self.cy = None
 
         # TODO: Please check the color....
-        self.lower = np.array([15, 210, 106])
-        self.upper = np.array([35, 255, 255])
+        # self.lower = np.array([15, 210, 106])
+        # self.upper = np.array([35, 255, 255])
+
+        self.lower = np.array([10, 80, 50])
+        self.upper = np.array([40, 255, 255])
+
 
         self.get_logger().info('Image Subscriber Node initialized')
+
+        # initialize filtering (added)
+        self.filtered_point = None
+        self.alpha = 0.8            # smoothing factor 0=smooth, 1=raw
+        self.max_jump = 0.5         # reject jumps >0.5m between frames
+
+
         # self.image_callback
 
         #self.create_timer(0.01, self.image_callback)
@@ -60,29 +71,68 @@ class ItemTrackerSubscriber(Node):
         # converts bgr8 to hsv (should be better then bgr detection)
         hsv_image = cv2.cvtColor(cv_image, cv2.COLOR_BGR2HSV)
         mask = cv2.inRange(hsv_image, self.lower, self.upper)
+
+        # added
+        kernel = np.ones((3,3), np.uint8)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+
         y_index, x_index = np.nonzero(mask)
+        print('after nonzero mask')
+        print(len(x_index))
         if len(x_index) > 10:
             x = x_index.mean()
             y = y_index.mean()
             ball_image_diameter = min((max(x_index) - min(x_index), max(y_index) - min(y_index)))
             self.get_logger().info(f"Here is the diameter: {ball_image_diameter}")
             (X, Y, Z) = self.TwoD_to_ThreeD(x, y, ball_image_diameter)
+            
+            '''
             ball = PointStamped()
             ball.header.stamp = self.get_clock().now().to_msg()
             ball.header.frame_id = msg.header.frame_id # SUSPICIOUS
             ball.point.x = X
             ball.point.y = Y
             ball.point.z = Z
+            '''
+            print('before posestamped')
+            # katherine was here
+            ball_cam = PoseStamped()
+            ball_cam.header.stamp = rclpy.time.Time().to_msg()
+            ball_cam.header.frame_id = msg.header.frame_id
+            ball_cam.pose.position.x = X
+            ball_cam.pose.position.y = Y
+            ball_cam.pose.position.z = Z
+            ball_cam.pose.orientation.w = 1.0
 
-            print(ball.header.frame_id)
-            print(ball.header.stamp)
             
             try: 
-                self.get_logger().info(f"Published trash position at pixel({X:.3f}, {Y:.3f}, {Z:.3f}) in camera frame")
+                #self.get_logger().info(f"Published trash position at pixel({X:.3f}, {Y:.3f}, {Z:.3f}) in camera frame")
                 # ball.header.stamp = rclpy.time.Time().to_msg()         # added
-                transform = self.tf_buffer.lookup_transform('ar_marker_1', ball.header.frame_id, rclpy.time.Time())
+                transform = self.tf_buffer.lookup_transform('ar_marker_1', ball_cam.header.frame_id, rclpy.time.Time())
 
-                #q = transform.transform.rotation #why is this here?
+                
+                # katherine again
+                ball_in_robot = tf2_geometry_msgs.do_transform_pose(ball_cam.pose, transform)
+
+                Xr = ball_in_robot.position.x
+                Yr = ball_in_robot.position.y
+                Zr = ball_in_robot.position.z
+                
+                Xf, Yf, Zf = self.filter_point(Xr, Yr, Zr)
+                
+                final_pose = PoseStamped()
+                final_pose.header.stamp = ball_cam.header.stamp
+                final_pose.header.frame_id = "ar_marker_1"
+                final_pose.pose.position.x = Xf
+                final_pose.pose.position.y = Yf
+                final_pose.pose.position.z = Zf
+                final_pose.pose.orientation.w = 1.0
+                
+                self.trash_position_pub.publish(final_pose)
+
+
+
+                '''
                 pose = PoseStamped()
                 pose.header.stamp = transform.header.stamp
                 pose.header.frame_id = transform.header.frame_id
@@ -91,29 +141,35 @@ class ItemTrackerSubscriber(Node):
                 pose.pose.position.z = Z
                 pose.pose.orientation = transform.transform.rotation
                 ball_from_bot_pos = tf2_geometry_msgs.do_transform_pose(pose.pose, transform)
-                '''
-                roll, pitch, yaw = euler.quat2euler([q.w, q.x, q.y, q.z])
-                transX = transform.transform.translation.x
-                transY = transform.transform.translation.y
 
-                R = np.array([
-                    [np.cos(yaw), -np.sin(yaw)],
-                    [np.sin(yaw), np.cos(yaw)]
-                ])
-                p = np.array([[transX], [transY]])
-                way
-                '''
                 ball_pos = PoseStamped()
                 ball_pos.header.stamp = transform.header.stamp
                 ball_pos.header.frame_id = transform.header.frame_id
                 ball_pos.pose = ball_from_bot_pos
+                '''
 
-
-                self.trash_position_pub.publish(ball_pos)
+                # self.trash_position_pub.publish(ball_pos)
                 
-                self.get_logger().info(f"Published trash position at pixel({ball_from_bot_pos.position.x:.3f}, {ball_from_bot_pos.position.y:.3f}, {ball_from_bot_pos.position.z:.3f}) in aruco frame")
+                self.get_logger().info(f"Published trash position at pixel({final_pose.pose.position.x:.3f}, {final_pose.pose.position.y:.3f}, {final_pose.pose.position.z:.3f}) in aruco frame")
             except tf2_ros.TransformException as e:
                 self.get_logger().error(f"Could not get transform: {e}")
+        # return ball_pos
+
+
+    def filter_point(self, X, Y, Z):
+        new = np.array([X, Y, Z], dtype=float)
+
+        if self.filtered_point is None:
+            self.filtered_point = new
+            return new
+
+        if np.linalg.norm(new - self.filtered_point) > self.max_jump:
+            self.get_logger().warn("Rejected outlier point")
+            return self.filtered_point
+        
+        self.filtered_point = self.alpha * new + (1 - self.alpha) * self.filtered_point
+        return self.filtered_point
+
 
     def TwoD_to_ThreeD(self, center_x, center_y, pixel_diameter):
         real_diameter = 0.04
