@@ -33,7 +33,7 @@ class TurtleBotController(Node):
     # ------------------------------------------------------------------
     # Main waypoint controller
     # ------------------------------------------------------------------
-    def controller(self, msg: PointStamped):
+    def controller(self, msg: PoseStamped):
         x = msg.pose.position.x
         y = msg.pose.position.y
 
@@ -41,23 +41,36 @@ class TurtleBotController(Node):
 
         distance = math.sqrt(x*x + y*y)
 
-        K1 = -0.8
-        ang_vel = K1 * yaw_err
+        K1 = 1.2
+        #ang_vel = K1 * yaw_err
 
-        K2 = 0.2
-        lin_vel = K2 * distance * np.cos(yaw_err)
+        K2 = 0.25
+        #lin_vel = K2 * distance * np.cos(yaw_err)
 
+        # something suspicious from kat
+        yaw_thresh = 0.25
+        dist_thresh = 0.10
+
+
+
+        # print(f"x={x:.3f}, y={y:.3f}, yaw_err={yaw_err:.3f}, dist={distance:.3f}")
+
+        if distance < dist_thresh:
+            self.pub.publish(Twist())
+            return
+        # if abs(yaw_err) > yaw_thresh:
+        #     lin_vel = 0.0
+        #     ang_vel = K1 * yaw_err
+        else:
+            lin_vel = K2 * distance * np.cos(yaw_err)
+            ang_vel = K1 * yaw_err
+        
         print(f"x={x:.3f}, y={y:.3f}, yaw_err={yaw_err:.3f}, dist={distance:.3f}")
 
-        if distance < 0.1:
-            # lin_vel = 0.0
-            # ang_vel = 0.0
-            self.pub.publish(Twist())
-        else:
-            control_cmd = Twist()
-            control_cmd.linear.x = lin_vel
-            control_cmd.angular.z = ang_vel
-            self.pub.publish(control_cmd)
+        control_cmd = Twist()
+        control_cmd.linear.x = lin_vel
+        control_cmd.angular.z = ang_vel
+        self.pub.publish(control_cmd)
 '''
     # ------------------------------------------------------------------
     # Callback when goal point is published

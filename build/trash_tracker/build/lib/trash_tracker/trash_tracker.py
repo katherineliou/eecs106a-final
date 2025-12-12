@@ -34,7 +34,7 @@ class ItemTrackerSubscriber(Node):
         # self.lower = np.array([15, 210, 106])
         # self.upper = np.array([35, 255, 255])
 
-        self.lower = np.array([10, 80, 50])
+        self.lower = np.array([10, 200, 90])
         self.upper = np.array([40, 255, 255])
 
 
@@ -42,7 +42,7 @@ class ItemTrackerSubscriber(Node):
 
         # initialize filtering (added)
         self.filtered_point = None
-        self.alpha = 0.8            # smoothing factor 0=smooth, 1=raw
+        self.alpha = 0.4            # smoothing factor 0=smooth, 1=raw
         self.max_jump = 0.5         # reject jumps >0.5m between frames
 
 
@@ -75,9 +75,11 @@ class ItemTrackerSubscriber(Node):
         # added
         kernel = np.ones((3,3), np.uint8)
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+        # mask = cv2.erode(mask, kernel, iterations=1)
+        # mask = cv2.dilate(mask, kernel, iterations=2)
 
         y_index, x_index = np.nonzero(mask)
-        print('after nonzero mask')
+        
         print(len(x_index))
         if len(x_index) > 10:
             x = x_index.mean()
@@ -94,7 +96,7 @@ class ItemTrackerSubscriber(Node):
             ball.point.y = Y
             ball.point.z = Z
             '''
-            print('before posestamped')
+            
             # katherine was here
             ball_cam = PoseStamped()
             ball_cam.header.stamp = rclpy.time.Time().to_msg()
@@ -106,7 +108,7 @@ class ItemTrackerSubscriber(Node):
 
             
             try: 
-                #self.get_logger().info(f"Published trash position at pixel({X:.3f}, {Y:.3f}, {Z:.3f}) in camera frame")
+                self.get_logger().info(f"Published trash position at pixel({X:.3f}, {Y:.3f}, {Z:.3f}) in camera frame")
                 # ball.header.stamp = rclpy.time.Time().to_msg()         # added
                 transform = self.tf_buffer.lookup_transform('ar_marker_1', ball_cam.header.frame_id, rclpy.time.Time())
 
@@ -159,15 +161,38 @@ class ItemTrackerSubscriber(Node):
     def filter_point(self, X, Y, Z):
         new = np.array([X, Y, Z], dtype=float)
 
+        if Z < 0.05 or Z > 5.0:
+            self.get_logger().warn("impossible depth")
+            return self.filtered_point if self.filtered_point is not None else new
+
+
         if self.filtered_point is None:
             self.filtered_point = new
             return new
 
-        if np.linalg.norm(new - self.filtered_point) > self.max_jump:
-            self.get_logger().warn("Rejected outlier point")
-            return self.filtered_point
+        old = self.filtered_point
+        delta = new - old
+        dist = np.linalg.norm(delta)
+
+        big_motion_thresh = 1.0 # meters allegedly
+        noise_thresh = 0.2      # flicker?
+
+        forward_dir = abs(delta[0]) > abs(delta[1]) * 0.3       # motion mainly forward OR away from camera
+
+        if dist > big_motion_thresh and forward_dir:
+            self.get_logger().warn("accept far movement")
+            self.filtered_point = new
+            return new
+
+        if dist > big_motion_thresh:
+            self.get_logger().warn("reject flicker jump")
+            return old
+
+        if dist > noise_thresh and not forward_dir:
+            self.get_logger().warn("reject medium flicker")
+            return old
         
-        self.filtered_point = self.alpha * new + (1 - self.alpha) * self.filtered_point
+        self.filtered_point = self.alpha * new + (1 - self.alpha) * old
         return self.filtered_point
 
 
