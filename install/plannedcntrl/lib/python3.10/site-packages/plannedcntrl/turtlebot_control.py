@@ -22,21 +22,21 @@ class TurtleBotController(Node):
 
         self.pub = self.create_publisher(Twist, '/cmd_vel', 1)
 
-        self.sub = self.create_subscription(PointStamped, '/trash_position', self.controller, 1)
+        self.sub = self.create_subscription(PoseStamped, '/trash_position', self.controller, 1)
         # self.timer = self.create_timer(0.1, self.controller)
 
     # ------------------------------------------------------------------
     # Main waypoint controller
     # ------------------------------------------------------------------
-    def controller(self, msg: PointStamped):
-        x = msg.point.x
-        y = msg.point.y
+    def controller(self, msg: PoseStamped):
+        x = msg.pose.position.x
+        y = msg.pose.position.y
 
         yaw_err = np.arctan2(y, x)
 
         distance = math.sqrt(x*x + y*y)
 
-        K1 = 0.8
+        K1 = -1.0
         ang_vel = K1 * yaw_err
 
         K2 = 0.3
@@ -77,7 +77,7 @@ class TurtleBotController(Node):
     def plan_curved_trajectory(self, goal):
         print(f"{goal}")
         curr_pos = self.get_current_position()
-        waypoints = []
+        waypoints = []P, '/trash_p
         num_waypoints = 5
         for i in range(num_waypoints):
             split = (i + 1) / (num_waypoints)

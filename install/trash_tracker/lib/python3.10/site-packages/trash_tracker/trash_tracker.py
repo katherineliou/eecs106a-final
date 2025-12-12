@@ -3,8 +3,9 @@ import cv2
 import os
 from rclpy.node import Node
 from sensor_msgs.msg import Image, CameraInfo
-from geometry_msgs.msg import PointStamped
+from geometry_msgs.msg import PointStamped, PoseStamped
 from cv_bridge import CvBridge
+import transforms3d.euler as euler
 import numpy as np
 import tf2_ros
 import tf2_geometry_msgs
@@ -21,7 +22,7 @@ class ItemTrackerSubscriber(Node):
 
         self.bridge = CvBridge()
         self.image_sub = self.create_subscription(Image, 'camera1/image_raw', self.image_callback, 1)
-        self.trash_position_pub = self.create_publisher(PointStamped, '/trash_position', 1)
+        self.trash_position_pub = self.create_publisher(PoseStamped, '/trash_position', 1)
         
         self.cam_info_sub = self.create_subscription(CameraInfo, 'camera1/camera_info', self.camera_info_callback, 1)
         self.fx = None
@@ -78,15 +79,42 @@ class ItemTrackerSubscriber(Node):
             
             try: 
                 self.get_logger().info(f"Published trash position at pixel({X:.3f}, {Y:.3f}, {Z:.3f}) in camera frame")
-                ball.header.stamp = rclpy.time.Time().to_msg()         # added
-                transform = self.tf_buffer.lookup_transform('ar_marker_1', 'camera1', rclpy.time.Time())
-                ball_from_bot_pos = tf2_geometry_msgs.do_transform_point(ball, transform)
-            
-                self.trash_position_pub.publish(ball_from_bot_pos)
+                # ball.header.stamp = rclpy.time.Time().to_msg()         # added
+                transform = self.tf_buffer.lookup_transform('ar_marker_1', ball.header.frame_id, rclpy.time.Time())
+
+                #q = transform.transform.rotation #why is this here?
+                pose = PoseStamped()
+                pose.header.stamp = transform.header.stamp
+                pose.header.frame_id = transform.header.frame_id
+                pose.pose.position.x = X
+                pose.pose.position.y = Y
+                pose.pose.position.z = Z
+                pose.pose.orientation = transform.transform.rotation
+                ball_from_bot_pos = tf2_geometry_msgs.do_transform_pose(pose.pose, transform)
+                '''
+                roll, pitch, yaw = euler.quat2euler([q.w, q.x, q.y, q.z])
+                transX = transform.transform.translation.x
+                transY = transform.transform.translation.y
+
+                R = np.array([
+                    [np.cos(yaw), -np.sin(yaw)],
+                    [np.sin(yaw), np.cos(yaw)]
+                ])
+                p = np.array([[transX], [transY]])
+                way
+                '''
+                ball_pos = PoseStamped()
+                ball_pos.header.stamp = transform.header.stamp
+                ball_pos.header.frame_id = transform.header.frame_id
+                ball_pos.pose = ball_from_bot_pos
+
+
+                self.trash_position_pub.publish(ball_pos)
                 
-                self.get_logger().info(f"Published trash position at pixel({ball_from_bot_pos.point.x:.3f}, {ball_from_bot_pos.point.y:.3f}, {ball_from_bot_pos.point.z:.3f}) in aruco frame")
+                self.get_logger().info(f"Published trash position at pixel({ball_from_bot_pos.position.x:.3f}, {ball_from_bot_pos.position.y:.3f}, {ball_from_bot_pos.position.z:.3f}) in aruco frame")
             except tf2_ros.TransformException as e:
                 self.get_logger().error(f"Could not get transform: {e}")
+
     def TwoD_to_ThreeD(self, center_x, center_y, pixel_diameter):
         real_diameter = 0.04
 
