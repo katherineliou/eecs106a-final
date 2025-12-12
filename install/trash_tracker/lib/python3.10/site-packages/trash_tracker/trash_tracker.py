@@ -6,6 +6,9 @@ from sensor_msgs.msg import Image, CameraInfo
 from geometry_msgs.msg import PointStamped
 from cv_bridge import CvBridge
 import numpy as np
+import tf2_ros
+import tf2_geometry_msgs
+import time
 from ament_index_python.packages import get_package_share_directory
 # from ultralytics import YOLO
 
@@ -13,11 +16,14 @@ class ItemTrackerSubscriber(Node):
     def __init__(self):
         super().__init__('item_tracker_subscriber')
 
+        self.tf_buffer = tf2_ros.Buffer()
+        self.tf_listener = tf2_ros.TransformListener(self.tf_buffer, self)
+
         self.bridge = CvBridge()
-        self.image_sub = self.create_subscription(Image, '/image_raw', self.image_callback, 1)
+        self.image_sub = self.create_subscription(Image, 'camera1/image_raw', self.image_callback, 1)
         self.trash_position_pub = self.create_publisher(PointStamped, '/trash_position', 1)
         
-        self.cam_info_sub = self.create_subscription(CameraInfo, '/camera_info', self.camera_info_callback, 1)
+        self.cam_info_sub = self.create_subscription(CameraInfo, 'camera1/camera_info', self.camera_info_callback, 1)
         self.fx = None
         self.fy = None
         self.cx = None
@@ -63,13 +69,24 @@ class ItemTrackerSubscriber(Node):
             ball = PointStamped()
             ball.header.stamp = self.get_clock().now().to_msg()
             ball.header.frame_id = msg.header.frame_id # SUSPICIOUS
-            print(f"{ball.header.frame_id}")
             ball.point.x = X
             ball.point.y = Y
             ball.point.z = Z
-            self.trash_position_pub.publish(ball)
-            self.get_logger().info(f"Published trash position at pixel({X:.1f}, {Y:.1f}, {Z:.1f}) in world frame")
 
+            print(ball.header.frame_id)
+            print(ball.header.stamp)
+            
+            try: 
+                self.get_logger().info(f"Published trash position at pixel({X:.3f}, {Y:.3f}, {Z:.3f}) in camera frame")
+                ball.header.stamp = rclpy.time.Time().to_msg()         # added
+                transform = self.tf_buffer.lookup_transform('ar_marker_1', 'camera1', rclpy.time.Time())
+                ball_from_bot_pos = tf2_geometry_msgs.do_transform_point(ball, transform)
+            
+                self.trash_position_pub.publish(ball_from_bot_pos)
+                
+                self.get_logger().info(f"Published trash position at pixel({ball_from_bot_pos.point.x:.3f}, {ball_from_bot_pos.point.y:.3f}, {ball_from_bot_pos.point.z:.3f}) in aruco frame")
+            except tf2_ros.TransformException as e:
+                self.get_logger().error(f"Could not get transform: {e}")
     def TwoD_to_ThreeD(self, center_x, center_y, pixel_diameter):
         real_diameter = 0.04
 
@@ -90,7 +107,7 @@ class ItemTrackerSubscriber(Node):
         # Y = z * (v - cy)/focal_y
         # Z = z
         self.get_logger().info(f"Depth: {Z}")
-        return (X, Y, Z)
+        return np.array([X, Y, Z])
     
 def main(args=None):
     rclpy.init(args=args)

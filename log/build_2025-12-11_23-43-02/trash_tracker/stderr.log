@@ -1,0 +1,5 @@
+  File "/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker/trash_tracker.py", line 48
+    ker_subscriber]: Published trash position at pixel(0.012, 0.017, 0.099) in cam
+                  ^
+SyntaxError: unmatched ']'
+
