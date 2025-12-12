@@ -1,56 +1,88 @@
 import rclpy
 import cv2
 import os
+import numpy as np
 from rclpy.node import Node
 from sensor_msgs.msg import Image, CameraInfo
-from geometry_msgs.msg import PointStamped, Twist
+from geometry_msgs.msg import PoseStamped, Twist
 from cv_bridge import CvBridge
-import numpy as np
-
 from tf2_ros import Buffer, TransformListener
+from std_msgs.msg import Float32
 
 class TrashTrajectoryNode(Node):
     def __init__(self):
-        super().__init__('trash_trajectory_node')
+        super().__init__('trash_Trajectory_node')
+        self.trash_pos_subscriber = self.create_subscription(PoseStamped, '/trash_position', self.predict_ball_pos, 1)
+        self.prev_point = None
+        self.prev_time = None
+        self.robot_speed = 0.5
+        self.lin_vel_subscriber = self.create_subscription(Float32, '/linear_velocity', self.linear_velocity_callback, 1)
+        self.final_prediction_pub = self.create_publisher(PoseStamped, '/final_trajectory_prediction', 1)
+        self.get_logger().info("TrashTrajectoryNode running.")
 
-        # Subscribe to detected ball position
-        self.trash_sub = self.create_subscription(PointStamped, '/trash_position', 1)
+    def linear_velocity_callback(self, msg):
+        self.robot_speed = float(msg.data)
 
-        # Publisher to command bot :)
-        self.bot_pub = self.create_publisher(Twist, '/cmd_vel',1)
+    def get_curr_ball_position(self, msg):
+        # Extracts a position from a PoseStamped
 
-        # Tweak these if there is an issue (Lab 4)
-        self.K1 = 0.3
-        self.K2 = 1.0
+        return np.array([msg.pose.position.x, msg.pose.position.y, msg.pose.position.z])
 
-        self.tf_buffer = Buffer()
-        self.tf_listener = TransformListener(self.tf_buffer, self)
+    def get_curr_time(self, msg):
+        # Get time from a poseStamped
 
-        self.get_logger().info('TrashTrajectoryNode initialized')
+        return float(msg.header.stamp.sec) + float(msg.header.stamp.nanosec) *1e-9
 
-        self.timer = self.create_timer(0.1, self.trajectory_callback)
+    def compute_velocity(self, prev_point, prev_time, curr_point, curr_time):
+        # Calculates the velocity based on two positions
+        time_diff = curr_time - prev_time
+        return (curr_point - prev_point) / time_diff
 
-    def trajectory_callback(self, msg):
-        self.get_logger(msg.frame_id)
-        self.get_logger(self.frame_id)
-        # convert ball position frame to the robot frame
-        transform = self.tf_buffer.lookup_transform(
-            self.target_frame,
-            msg.header.frame_id,
-            rclpy.time.Time()
+    def estimate_interception_time(self, robot_pos, ball_pos):
+        dist = np.linalg.norm(ball_pos - robot_pos)
+        time = dist / self.robot_speed
+        return float(np.clip(time, 0.2, 1.5))
+
+    def predict_pos(self, ball_pos, ball_vel, time):
+        p_future = ball_pos + ball_vel * time
+        return p_future[:2]
+    
+    def predict_ball_pos(self, msg):
+        self.curr_point = self.get_curr_ball_position(msg)
+        self.curr_time = self.get_curr_time(msg)
+
+        if self.prev_point is None:
+            self.prev_point = self.curr_point
+            self.prev_time = self.curr_time
+            return
+
+        velocity = self.compute_velocity(self.prev_point, self.prev_time, self.curr_point, self.curr_time)
+        # This should be replaced by the legit position
+        robot_pos = np.array([0.0, 0.0])
+
+        time = self.estimate_interception_time(robot_pos, self.curr_point[:2])
+        target_xy = self.predict_pos(self.curr_point, velocity, time)
+
+        self.get_logger().info(
+            f"ball_xy=({self.curr_point[0]:.2f},{self.curr_point[1]:.2f}) "
+            f"v_xy=({velocity[0]:.2f},{velocity[1]:.2f}) T={time:.2f} -> target_xy=({target_xy[0]:.2f},{target_xy[1]:.2f})"
         )
 
-        control_cmd = Twist()
-        control_cmd.linear.x = self.K1*transform.translation.x
-        control_cmd.linear.y = self.K2*transform.translation.y
+        self.prev_point = self.curr_point
+        self.prev_time = self.curr_time
 
-        self.bot_pub.publish(control_cmd)
+        out = PoseStamped()
+        out.header.frame_id = msg.header.frame_id
+        out.header.stamp = msg.header.stamp
+        out.pose.position.x = float(target_xy[0])
+        out.pose.position.y = float(target_xy[1])
+        out.pose.position.z = 0.0
+
+        self.final_prediction_pub.publish(out)
 
 def main(args=None):
     rclpy.init(args=args)
     node = TrashTrajectoryNode()
     rclpy.spin(node)
+    node.destroy_node()
     rclpy.shutdown()
-
-if __name__ == '__main__':
-    main()
