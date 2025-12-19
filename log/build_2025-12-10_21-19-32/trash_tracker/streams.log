@@ -1,0 +1,21 @@
+[2.211s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/trash_tracker': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/trash_tracker build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/install.log --single-version-externally-managed install_data
+[2.460s] running egg_info
+[2.461s] writing ../../build/trash_tracker/trash_tracker.egg-info/PKG-INFO
+[2.465s] writing dependency_links to ../../build/trash_tracker/trash_tracker.egg-info/dependency_links.txt
+[2.469s] writing entry points to ../../build/trash_tracker/trash_tracker.egg-info/entry_points.txt
+[2.472s] writing requirements to ../../build/trash_tracker/trash_tracker.egg-info/requires.txt
+[2.475s] writing top-level names to ../../build/trash_tracker/trash_tracker.egg-info/top_level.txt
+[2.486s] reading manifest file '../../build/trash_tracker/trash_tracker.egg-info/SOURCES.txt'
+[2.488s] writing manifest file '../../build/trash_tracker/trash_tracker.egg-info/SOURCES.txt'
+[2.491s] running build
+[2.491s] running build_py
+[2.493s] running install
+[2.494s] running install_lib
+[2.498s] running install_data
+[2.499s] running install_egg_info
+[2.502s] removing '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker-0.0.0-py3.10.egg-info' (and everything under it)
+[2.509s] Copying ../../build/trash_tracker/trash_tracker.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker-0.0.0-py3.10.egg-info
+[2.560s] running install_scripts
+[2.583s] Installing trash_tracker script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/trash_tracker
+[2.588s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/install.log'
+[2.650s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/trash_tracker' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/trash_tracker build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trash_tracker/install.log --single-version-externally-managed install_data

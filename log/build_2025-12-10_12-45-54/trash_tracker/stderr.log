@@ -1,0 +1,5 @@
+  File "/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trash_tracker/lib/python3.10/site-packages/trash_tracker/trash_tracker.py", line 40
+    >>>>>>> 94f4b0b29b18b57d06231520008f9ad694e5ad91
+             ^
+SyntaxError: invalid decimal literal
+

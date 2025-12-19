@@ -1,0 +1,21 @@
+[2.109s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/trajectory': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/trajectory build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/install.log --single-version-externally-managed install_data
+[2.357s] running egg_info
+[2.359s] writing ../../build/trajectory/trajectory.egg-info/PKG-INFO
+[2.363s] writing dependency_links to ../../build/trajectory/trajectory.egg-info/dependency_links.txt
+[2.365s] writing entry points to ../../build/trajectory/trajectory.egg-info/entry_points.txt
+[2.368s] writing requirements to ../../build/trajectory/trajectory.egg-info/requires.txt
+[2.372s] writing top-level names to ../../build/trajectory/trajectory.egg-info/top_level.txt
+[2.380s] reading manifest file '../../build/trajectory/trajectory.egg-info/SOURCES.txt'
+[2.384s] writing manifest file '../../build/trajectory/trajectory.egg-info/SOURCES.txt'
+[2.388s] running build
+[2.388s] running build_py
+[2.389s] running install
+[2.390s] running install_lib
+[2.395s] running install_data
+[2.395s] running install_egg_info
+[2.398s] removing '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory-0.0.0-py3.10.egg-info' (and everything under it)
+[2.406s] Copying ../../build/trajectory/trajectory.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages/trajectory-0.0.0-py3.10.egg-info
+[2.458s] running install_scripts
+[2.479s] Installing trajectory script to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/trajectory
+[2.482s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/install.log'
+[2.550s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/trajectory' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/trajectory/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/trajectory build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/trajectory/install.log --single-version-externally-managed install_data

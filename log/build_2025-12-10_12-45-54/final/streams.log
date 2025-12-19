@@ -1,0 +1,33 @@
+[1.884s] Invoking command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/final': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/final build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/install.log --single-version-externally-managed install_data
+[2.100s] running egg_info
+[2.101s] creating ../../build/final/final.egg-info
+[2.102s] writing ../../build/final/final.egg-info/PKG-INFO
+[2.108s] writing dependency_links to ../../build/final/final.egg-info/dependency_links.txt
+[2.111s] writing entry points to ../../build/final/final.egg-info/entry_points.txt
+[2.113s] writing requirements to ../../build/final/final.egg-info/requires.txt
+[2.116s] writing top-level names to ../../build/final/final.egg-info/top_level.txt
+[2.120s] writing manifest file '../../build/final/final.egg-info/SOURCES.txt'
+[2.126s] reading manifest file '../../build/final/final.egg-info/SOURCES.txt'
+[2.131s] writing manifest file '../../build/final/final.egg-info/SOURCES.txt'
+[2.136s] running build
+[2.136s] running build_py
+[2.137s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build
+[2.138s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build/lib
+[2.139s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build/lib/final
+[2.141s] copying final/__init__.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build/lib/final
+[2.150s] running install
+[2.151s] running install_lib
+[2.154s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final
+[2.157s] copying /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build/lib/final/__init__.py -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final
+[2.164s] byte-compiling /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final/__init__.py to __init__.cpython-310.pyc
+[2.172s] running install_data
+[2.173s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/share/ament_index
+[2.174s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/share/ament_index/resource_index
+[2.175s] creating /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/share/ament_index/resource_index/packages
+[2.176s] copying resource/final -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/share/ament_index/resource_index/packages
+[2.184s] copying package.xml -> /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/share/final
+[2.189s] running install_egg_info
+[2.194s] Copying ../../build/final/final.egg-info to /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages/final-0.0.0-py3.10.egg-info
+[2.260s] running install_scripts
+[2.288s] writing list of installed files to '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/install.log'
+[2.307s] Invoked command in '/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/src/final' returned '0': PYTHONPATH=/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/install/final/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/final build --build-base /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/build install --record /home/cc/ee106a/fa25/class/ee106a-ahs/ros_workspaces/eecs106a-final/build/final/install.log --single-version-externally-managed install_data

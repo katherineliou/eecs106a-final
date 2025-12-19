@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'trash_tracker = trash_tracker.trash_tracker:main',
+            'trajectory = trash_tracker.trajectory:main',
         ],
     },
 )
